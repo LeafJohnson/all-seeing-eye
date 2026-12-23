@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$HOME/.claude/skills/all-seeing-eye/guard.js\"" }
+        ]
+      }
+    ]
+  }
+}

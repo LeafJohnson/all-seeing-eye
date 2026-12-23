@@ -1,0 +1,12 @@
+{
+  "name": "all-seeing-eye-guard",
+  "description": "The always-on guard for the All Seeing Eye skill.",
+  "owner": { "name": "Leaf Johnson" },
+  "plugins": [
+    {
+      "name": "all-seeing-eye-guard",
+      "description": "Keeps the All Seeing Eye guard on in every chat.",
+      "source": "./"
+    }
+  ]
+}
