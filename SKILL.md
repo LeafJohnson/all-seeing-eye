@@ -17,8 +17,8 @@ Raise the current project to the most polished result possible in each of its th
 
 ## Rules that are never broken
 
-1. Nothing in the project changes before the owner's yes in step 6. Until then you only read the project and write this skill's own notes. A grade the owner has not seen gives no right to change their work. The guard (below) refuses a file edit that breaks this rule.
-2. The rubric is saved before any evidence is gathered and is never changed afterwards. A later run that needs a different rubric saves a new dated one. A rubric that can move after the evidence is in gets bent to fit it.
+1. Nothing in the project changes before the owner's yes in step 6. Until then you only read the project and write this skill's own notes. The one exception is a measuring tool (step 5): it may be added to the project in a folder of its own, and it only adds and only watches. A grade the owner has not seen gives no right to change their work. The guard (below) refuses a file edit that breaks this rule.
+2. The rubric is saved before any evidence is gathered and is never changed afterwards. A later run that needs a different rubric saves a new dated one. The measuring tools its rows rely on are saved with it and are fixed with it: a fix never changes a tool or a check. A rubric that can move after the evidence is in gets bent to fit it.
 3. You never grade. Graders do, and they are told nothing about who made the work, what was fixed, or what grade is hoped for. You know all three, and knowing them tilts a grade.
 4. Evidence comes before a level. A row with no evidence is "not assessed": left out of the totals, listed in the report, never a pass. A level with nothing behind it cannot be checked by anyone.
 5. Only a real change to the project counts as a fix. Never raise a level by editing the rubric, the report, or wording written only to match the rubric. The grade is the tool; a better project is the goal.
@@ -32,16 +32,18 @@ Raise the current project to the most polished result possible in each of its th
 
 Every stop in one place, so it is still in view when a long chat has been shortened. Each one is set out in its step.
 
-- Wait for the owner after every round of step 2, after the themes in step 3, after "Start fixing?" in step 6, and before each further batch in step 7.
+- Wait for the owner after every round of step 2, after the themes in step 3, after the three looks at a measuring tool in step 5, after "Start fixing?" in step 6, and before each further batch in step 7.
 - Step 2 ends only when every part of the project is ticked, a round passes with no correction, and no question is open.
 - A research note is ready only after a second helper has checked its links.
+- A measuring tool counts only after it has been checked: against the owner's own three looks, or on one case known to be good and one known to be bad.
+- The rubric is saved only after the practice round has tried its wording, in at most two tries.
 - Nothing is graded until the rubric is saved.
 - If the owner disagrees with the graders on two of the three spot-check rows in step 6, stop and ask before any fixing.
 - No grader sees a fix before the shortcut checker has answered "removes the cause".
 - A fix is solved only when its row has reached its level and no row is worse. The next fix waits for that.
 - After a fix that missed: do not wait for the owner. Write why it missed, go deeper or change the approach, and have the attempts reviewed after every third miss on a row.
 - A batch passes only when its theme is at or above the pass mark after every row of the rubric has been graded again, and no row is worse. The script's PASSED line is the verdict.
-- In step 7, stop for the owner only for: a fact or decision only they have; a fix outside the theme's parts; a fix the shortcut checker sent back twice running, or a shortcut the review found; a row that cannot reach its level without changing a goal; their own limit on attempts.
+- In step 7, stop for the owner only for: a fact or decision only they have; a fix outside the theme's parts; a fix the shortcut checker sent back twice running, or a shortcut the review found; a row that cannot reach its level without changing a goal; a check or measuring tool the review found no longer shows its quality; their own limit on attempts.
 - Before the next batch opens: the owner says yes.
 - Only the owner stops early, skips ahead or changes the pass mark, after you have said what that leaves unfinished and they have confirmed (rule 9).
 - Before each step, start this skill again with the Skill tool, so that the guard is on (see "The guard").
@@ -55,8 +57,12 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - **Note:** a written file of notes. The project has its own; the ones this skill writes are listed in [templates.md](templates.md).
 - **Part:** one item on the list of what the project is made of, written in step 1. Step 2 goes through the parts one at a time.
 - **Theme:** an area of the project that is researched and graded together. A theme may take in several parts.
+- **Principle:** a statement of what good looks like in a theme, taken from the research.
+- **Fundamental principle:** a principle the others in its theme rest on: when it fails, nothing else in the theme makes up for it. The research says which these are; most principles are not.
 - **Rubric:** the saved list of rows a project is graded against.
+- **Measuring tool:** something built to make a quality visible that a grader could not see by looking, such as a script that records and counts.
 - **Row:** one line of the rubric: one quality, with four levels.
+- **Check:** the part of a row that says what to look at, run or try in order to judge it.
 - **Level:** where a project stands on one row, from 1 to 4.
 - **Grade:** the result for a theme or for the whole project: a percentage and a letter.
 - **Fix:** a change to the project.
@@ -85,6 +91,7 @@ Rule 1 is enforced as well as written. Starting this skill switches the guard on
 The list of runs is changed with commands to `guard.js`, run from this skill's folder. Each prints what the guard now holds:
 
 - **Step 1** registers this run, before anything else: `node guard.js --register "<the project's folder>" "<the folder this skill's notes go in>"`.
+- **Step 5**, when a measuring tool is needed, registers its folder as writable: `node guard.js --register "<the project's folder>" "<the tools folder>"`. Registering again keeps the run as it is and adds the folder.
 - **Step 6**, after the owner's yes to "Start fixing?": `node guard.js --approve "<the project's folder>" "<the owner's words>, <date>"`. Never before: the guard stops you forgetting the rule, and only you can keep it honest.
 - **Step 8** removes the run: `node guard.js --remove "<the project's folder>"`.
 - `node guard.js --list` shows the list without changing it.
@@ -99,7 +106,7 @@ What it does not cover, so the written rule still matters: changes made through 
 ## What it relies on
 
 - **Two other skills.** Step 2 follows the `grilling` skill and step 4 follows the `research` skill. Use the installed skill whenever it is installed. If one is not installed, use its copy in [backups.md](backups.md) and tell the owner what that file says to tell them. Never install, update or change another skill.
-- **Helpers.** Research, link checks, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
+- **Helpers.** Research, link checks, measuring tools, the practice round, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
 - **Web search and a web page reader**, for research and link checks. Without them, ask the owner for sources to read, and label every claim you could not check UNCONFIRMED.
 - **Node.js**, for `totals.js`. Without it, work the totals out by hand from the rules in step 5 and say so in the report.
 
@@ -115,7 +122,7 @@ Copy this list into your reply and tick each step as it finishes. "Wait" means s
 - [ ] 2. Confirm your understanding (wait after every round)
 - [ ] 3. Agree the themes and the understanding summary (wait)
 - [ ] 4. Research each theme
-- [ ] 5. Save the rubric, then have it graded
+- [ ] 5. Save the rubric, then have it graded (wait if a measuring tool needs the owner's three looks)
 - [ ] 6. Report, then ask to start fixing (wait)
 - [ ] 7. Fix one batch until it reaches the pass mark, then the next (wait before each batch; do not wait after a fix that missed)
 - [ ] 8. Write the run record
@@ -126,7 +133,7 @@ What each step is for:
 2. **Confirm your understanding.** Goals first, in two messages, then statements about the project as it is today, then the owner's requests. Save the summary.
 3. **Agree the themes.** Three to six themes, each with a research question; how the research will be done; and the pass mark, set before anything is graded.
 4. **Research each theme.** One helper per theme, then a second helper checks every link.
-5. **Save the rubric, then have it graded.** Graders grade every row twice; you never grade.
+5. **Save the rubric, then have it graded.** Checks written from the research, measuring tools for what cannot be seen, a practice round on the wording, then the rubric is saved and graders grade every row twice; you never grade.
 6. **Report, then ask to start fixing.** The grade beside the pass mark, the fix list, the owner's spot-check, and "Start fixing?".
 7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, one fix at a time, the most basic first; keep going, without asking, until it passes.
 8. **Write the run record.** Remove the run from the guard, save the record, run the research test set if the skill changed.

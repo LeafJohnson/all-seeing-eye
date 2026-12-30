@@ -21,6 +21,8 @@ Fill these in as written. Keep the headings and their order, so two runs can be 
 15. Change record
 16. Shortcut check brief
 17. Review brief
+18. Tool builder brief
+19. Practice brief
 
 ## 1. Understanding summary
 
@@ -99,7 +101,7 @@ How to search: start broad, then narrow. Before you start, name one or two ancho
 
 Why this note is being written (copy it into the note's "Written because" line): <"First note on this question", or why an earlier note was not reused>.
 
-Output: 4 to 8 principles, using the research note layout below. Follow each claim to the source that owns it. Put the link next to the claim, with a short quote or the section it is in.
+Output: 4 to 8 principles, using the research note layout below. Follow each claim to the source that owns it. Put the link next to the claim, with a short quote or the section it is in. For each principle, also find how the sources say it is observed or measured, and how far they say that measure can be trusted. Where no source says, write "No source found" and give your own check, labelled as yours: a check you made up must not read as a source's. Say also, for each principle, whether the sources treat it as fundamental: one the other principles rest on, so that nothing else makes up for it when it fails. Most principles are not. Give the source for a "yes"; where no source says, write "No source says" and do not decide it yourself. Put the fundamental principles first in the note.
 
 Your reply to me: the file path, its size, and the principles as one line each.
 
@@ -127,7 +129,11 @@ Changes since agreed: <"None", or what changed and why>.
 ### 1. <the principle in one sentence>
 - Evidence: <claim> (<link>, <quote or section>). Kind of source: <standard / official documentation / paper / first-party write-up>.
 - What good looks like: <...>
-- Check: <something a grader can observe in a project>
+- How it is observed: <how the sources say this quality is seen or measured, and how far that measure can be trusted> (<link>, <quote or section>). <Or: "No source found; the check below is the helper's own.">
+- Check: <something a grader can observe in a project, taken from the line above where there is one>
+- Seen directly? <"Yes", or "No: <why a grader looking at the project could not see it, such as a feel, a fault that shows only now and then, or something too fast to watch>">
+- Fundamental? <"Yes: <what the sources say rests on it, or that nothing makes up for it when it fails>" (<link>, <quote or section>), or "No", or "No source says">
+- Rests on: <the numbers of the principles in this note that have to hold before this one can, or "none">
 
 ## Where sources disagree
 <Or "No disagreement found".>
@@ -150,13 +156,17 @@ Saved before any evidence was gathered. It does not change after this.
 
 What is graded: <the project and where it is>.
 Owner's goals, ranked: <G1, G2, ... from the understanding summary>.
+Measuring tools: <"None", or each tool: the rows that use it, where it is, how to run it and what reading to take, and how it was checked (the owner's three looks and their answer, or the known-good and known-bad cases and the readings)>.
+Practice round: <the date, how many tries (one or two), and the rows that were reworded, or "none reworded">. Doubts left after the last try: <each row and what was still unclear, or "none">.
 Levels: 1 absent or broken (0%); 2 present, with serious gaps (33%); 3 sound, with minor gaps (67%); 4 meets the principle fully (100%). No evidence is "not assessed". Two graders one level apart count as the half level between them. A row that leans partly on an unconfirmed research claim has "(part unconfirmed)" after its principle.
 
 ## Theme <n>: <name> (weight <w>)
 
+<Rows marked fundamental first, then the rest, each after the principles it rests on.>
+
 | Row | Principle and check | What good looks like | Judged against | Level 1 | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|---|---|---|---|
-| <n.1> | **<principle>.** <the check> | <from the research note> | <G1, F3 ...> | <what you would see> | <...> | <...> | <...> |
+| <n.1> | **<principle>.** <"(fundamental)" where the research note marks the principle so> <the check, naming any measuring tool to run and the reading to take; then "(check not from a source)" where the research note gave none> | <from the research note> | <G1, F3 ...> | <what you would see> | <...> | <...> | <...> |
 ```
 
 Example of one row, for a game's movement theme:
@@ -176,6 +186,7 @@ The rubric: <full path>. Grade only this row: <row number>.
 
 What is graded: <where the project is, file by file or folder by folder>.
 How to reach its running state: <the connected tool and how to open it, or "there is none; the evidence is the files and what is or is not on disk">.
+Measuring tools you may run: <"None", or each tool this row names: how to run it and what reading to take>. Running one is not a change to the project; editing one is.
 Do not open, and do not search in a way that would print lines from: <the run's folder; any file whose name starts with "Grade" or "Fix plan"; the project's change log; any other note that records what was changed or how the project was graded before>. These would tell you what someone else concluded, and your grade has to be your own.
 
 Give these, in this order:
@@ -199,6 +210,7 @@ Saved as `Grade YYYY-MM-DD.md`.
 
 **Overall: <letter>, <percent>.** <Change since the last report, or "First report".>
 **Biggest problem:** <one sentence in plain words>.
+**Fundamental rows below their level:** <the rows, which are fixed first; or "none"; or "the research marked no principle as fundamental">.
 **Decision asked of you:** <what the owner is asked to approve>.
 
 Rubric used: `<the rubric's file name>` (<number> rows, saved before grading).
@@ -213,13 +225,18 @@ Rubric used: `<the rubric's file name>` (<number> rows, saved before grading).
 |---|---|---|---|---|---|---|
 <A row sent to a third grader shows all three levels. A row whose three graders all differ is labelled "uncertain".>
 
+## Measuring tools
+| Tool | Rows that use it | Where it is | How it was checked | How to remove it |
+|---|---|---|---|---|
+<"None" if none. These were added to the project before your yes, in a folder of their own; they add and watch, and change nothing that was there.>
+
 ## Rows not assessed
 <Each, with why. "None" if none.>
 
 ## Fixes
 | # | What will be better for you | Why it comes here | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
 |---|---|---|---|---|---|---|---|---|
-<Grouped by theme: a theme other themes rest on first, then the theme serving the owner's highest-ranked goal. Inside a theme the most basic fix first (needed by another fix / one cause behind several rows / other parts are built on it), then the owner's goals, then gain for the effort. A line labels "small gains below here".>
+<Grouped by theme: a theme other themes rest on first, then the theme serving the owner's highest-ranked goal. Inside a theme the most basic fix first (a fundamental row below its level / needed by another fix / one cause behind several rows / other parts are built on it), then the owner's goals, then gain for the effort. A line labels "small gains below here".>
 Left off the list: <fixes that would only raise the grade, or "none">.
 
 ## Check three rows yourself
@@ -234,6 +251,7 @@ Left off the list: <fixes that would only raise the grade, or "none">.
 - Weights are a judgement; research gives no rule for setting them.
 - <Rows labelled "(part unconfirmed)", with the claim each leans on.>
 - <Principles not graded because their only source was unconfirmed. "None" if none.>
+- <Rows on which the practice round left a doubt, and what it was. "None" if none.>
 - <Anything that went wrong in this run.>
 ```
 
@@ -269,7 +287,7 @@ Rubric used: `<the rubric's file name>`.
 
 **If it missed, what happens next:** <why it missed, and whether the next attempt goes deeper or takes a different approach, and what it will change. After a third miss on the row: what the review found.>
 
-**Stopped for the owner:** <"No", or which of the five cases in step 7, and what was asked.>
+**Stopped for the owner:** <"No", or which of the cases in step 7, and what was asked.>
 
 **Owner's decisions:** <"None", or any stop, skip or change of pass mark, in the owner's words, with the date.>
 
@@ -294,7 +312,7 @@ Undo: <where the copies of the files to be changed are kept>.
 ## Batch <n>: <theme>. The owner's yes, <date>: "<their words>"
 
 Fixes in order, the most basic first:
-| # | Fix | Why it comes here (which test: needed by another fix / one cause behind several rows / other parts are built on it / the goal it serves) |
+| # | Fix | Why it comes here (which test: a fundamental row below its level / needed by another fix / one cause behind several rows / other parts are built on it / the goal it serves) |
 |---|---|---|
 
 ### Attempt <n>: fix <#>
@@ -305,7 +323,7 @@ Fixes in order, the most basic first:
 After a miss, before the next attempt:
 - Why it missed: <from the new graders' evidence>.
 - The next attempt is: <deeper: the more basic cause / a different approach: what is done differently>.
-- Review after the third miss: <"Not yet due", or the helper's three answers>.
+- Review after the third miss: <"Not yet due", or the helper's four answers>.
 
 ## Waiting
 
@@ -325,7 +343,8 @@ Saved as `Run record.md` in the run's folder.
 - Understanding: <rounds>, <corrections>
 - Themes: <names and weights>
 - Research: <notes reused, notes written, claims left unconfirmed>
-- Rubric: `<file name>`, <rows>
+- Rubric: `<file name>`, <rows>; <rows whose check was not from a source>; practice round: <rows reworded>
+- Measuring tools: <"None", or each tool, how it was checked, and whether it stayed in the project or was removed>
 - Grading: <helpers>; two graders gave the same level on <n> of <m> rows; <each row where they differed, and how it was settled>
 - Spot-check: <the owner's verdict on each of the three rows, or "not checked">
 - Pass mark: <percent, and any change the owner made to it>
@@ -429,6 +448,13 @@ Two of each, from two different kinds of project, so the shape is clear and not 
 - Finding things. Covers: the index notes and how a chat is pointed at the right note. Question: what makes a large set of notes quick to find one's way around? Out of scope: what the notes say, backups (other themes).
 - Not a theme: "The planned shop." It is not in the project yet, so there is nothing to grade.
 
+**A fundamental principle in step 4** (the sources say the others rest on it)
+
+- "A character stays upright without being held." Fundamental: the source says pushes, steps and falls can only be judged on a body that can stand. Rests on: none.
+- "Every note can be reached from the index." Fundamental: the source says search, tags and links all assume the reader can first get to a note. Rests on: none.
+- Not fundamental: "A push is worded so the player can tell who pushed." It is worth having, and nothing else rests on it.
+- "No source says": "The game should be fun." It may feel like the most important thing, but no source read says the other principles rest on it, so it is not marked.
+
 **A rubric row in step 5** (one quality, with four levels you could observe)
 
 | Row | Principle and check | What good looks like | Judged against | Level 1 | Level 2 | Level 3 | Level 4 |
@@ -473,28 +499,29 @@ Copied into the project's change log and notes on: <date, after the re-grade of 
 
 ## 16. Shortcut check brief
 
-One per attempt (step 7), for a fresh helper that is neither the fixer nor a grader. Give the helper this and nothing else.
+One per attempt (step 7), for a fresh helper that neither made the fix nor grades. Give the helper this and nothing else.
 
 ```markdown
 You are checking one change made to a project. Someone else made it. Change nothing on disk: the graders have to find the project as you did. Do not use the web: the answer rests on the project.
 
-What a reviewer found wrong, in their words: <the grader's evidence for the row, as the grader gave it>.
-The cause the fixer wrote down: <why the project was that way>.
+What a grader found wrong, in their words: <the grader's evidence for the row, as the grader gave it>.
+The cause written down for the fix: <why the project was that way>.
 The change: <each file and place that changed, and what is different; or where the copies from before and after are kept>.
 Where the project is: <folder, and any connected tool and how to open it>.
 Tools: read and search the project's files, and run the project or the connected tool to try things.
-Do not open: <the run's folder apart from the before-copies named above; the rubric; any file whose name starts with "Grade" or "Fix plan">. You are not told what result is hoped for, and should not look for it.
+Do not open: <the run's folder apart from the before-copies named above; the rubric; any file whose name starts with "Grade" or "Fix plan">. You are not told what level is hoped for, and should not look for it.
 
-Goal: say whether the change removes the cause, or only hides what the reviewer found.
+Goal: say whether the change removes the cause, or only hides what the grader found.
 
 Look for these signs of a shortcut:
 - words added to a note or a comment that describe the thing as fixed, with nothing else changed;
-- a special case for the one example the reviewer tried, when other examples would still go wrong;
+- a special case for the one example the grader tried, when other examples would still go wrong;
 - a check, a test or a warning that was switched off, loosened or deleted;
 - an error that is now caught and ignored;
-- a limit, cap or block added so that the fault cannot show, while the project still cannot do the thing that was wanted.
+- a limit, cap or block added so that the fault cannot show, while the project still cannot do the thing that was wanted;
+- a measuring tool, a test or a check that was itself changed, so that it reads better with the project no different.
 
-Then try the thing the reviewer tried, and one other example of the same kind that they did not try.
+Then try the thing the grader tried, and one other example of the same kind that they did not try.
 
 How much to do: stop when you can answer, or after about ten file reads, searches or tries. If a file or tool you need cannot be opened, say which, and answer "cannot tell".
 
@@ -519,12 +546,70 @@ Where the project is: <folder, and any connected tool and how to open it>.
 Tools: read and search the project's files, and run the project or the connected tool to try things. Do not use the web: the answers rest on the project and on what is written above.
 Do not open: <the run's folder; any file whose name starts with "Grade" or "Fix plan">. What you need from them is copied above, and the rest would tell you what someone else hopes for.
 
-Answer three things, each with what you looked at:
+Answer four things, each with what you looked at:
 1. Is the written cause wrong, or is there a more basic cause behind it? If so, say what you think the cause is.
 2. Does any attempt show a sign of a shortcut: words added only to read as fixed, a special case for the one example tried, a check or warning switched off or loosened, an error caught and ignored, a limit added so the fault cannot show?
 3. Can this row reach the level aimed at without changing one of the owner's goals? If not, say which goal stands in the way.
+4. Does the row's check, and any measuring tool it names, still show the quality the row is about? Say so if the project could be better in the way the owner wanted and the check would not show it, or if a tool gives a different reading on the same unchanged project.
 
-How much to do: stop when you can answer all three, or after about twenty file reads, searches or tries. If a file or tool you need cannot be opened, say which, answer what you can, and write "cannot tell" for the rest. Do not guess.
+How much to do: stop when you can answer all four, or after about twenty file reads, searches or tries. If a file or tool you need cannot be opened, say which, answer what you can, and write "cannot tell" for the rest. Do not guess.
 
-Your reply to me: the three answers in that order, each in at most three sentences, then one line on what the next attempt should do differently.
+Your reply to me: the four answers in that order, each in at most three sentences, then one line on what the next attempt should do differently.
+```
+
+## 18. Tool builder brief
+
+One per measuring tool (step 5), for a fresh helper. Give the helper this and nothing else.
+
+```markdown
+You are building a measuring tool for a project. Other people will use it; you will not.
+
+The quality to make visible: <the principle and what good looks like, from the research note>.
+Why it cannot be seen by looking: <the note's "Seen directly?" line>.
+How the sources say it is observed: <the note's "How it is observed" line with its link, or "no source found">.
+Where the project is: <folder, and any connected tool and how to open it>.
+Where the tool goes: <the full path of the `All Seeing Eye tools` folder, or the container of that name in the connected tool>.
+
+Goal: build the simplest thing that turns this quality into a reading a person can take the same way every time: a number, a count, a yes or no, or a recording that can be looked at.
+
+Rules:
+- Put everything you make in the place named above and nowhere else. Add only: do not change, move or delete anything already in the project. If the tool cannot work without changing something that is there, stop and say so.
+- The tool watches and reports. The project must behave the same when the tool is not being run.
+- It must give the same reading twice on the unchanged project. Run it twice and report both readings.
+- You are not told what level the project should get, and should not look for it. The tool has to work as well on a poor project as on a good one.
+
+Tools: read and search the project's files, write in the place named above, and run the project or the connected tool. Use the web only to read the source linked above.
+Do not open: <the run's folder; the rubric; any file whose name starts with "Grade" or "Fix plan">.
+
+How much to do: stop when the tool has run twice with the same reading, or after about thirty reads, edits or runs. If it is not working by then, say what is in the way. If a file or tool you need cannot be opened, say which, and stop.
+
+Your reply to me, in this order:
+1. What you built, and where each piece is.
+2. How to run it and what reading to take, in words a person who does not program could follow.
+3. The readings from your two runs.
+4. What the tool cannot see, and where its reading could mislead.
+5. How to remove it.
+```
+
+## 19. Practice brief
+
+Two per theme (step 5), before the rubric is saved. For fresh helpers. Give each this and nothing else.
+
+```markdown
+You are trying out the wording of a rubric before it is saved. Nothing is being graded yet. Change nothing on disk. Do not use the web.
+
+The rows to try: <each row of one theme: its check, what good looks like, its four level descriptions, and any measuring tool it names with how to run it>.
+Where the project is: <folder, and any connected tool and how to open it>.
+Tools: read and search the project's files, and run the project, the connected tool or a named measuring tool.
+Do not open: <the run's folder; any file whose name starts with "Grade" or "Fix plan"; the project's change log>.
+
+For each row, start the check and go only far enough to know that it can be done. Do not give a level, and do not say how well the project does: the rubric is not saved yet, and a result seen now could change it.
+
+How much to do: about five reads, searches or tries for each row. If a file or tool you need cannot be opened, say which, and answer "could not be carried out" for that row.
+
+Your reply to me, for each row, in this order:
+1. What exactly you would do to carry out the check, step by step.
+2. Whether it can be carried out. If not, what is missing or unclear.
+3. Any two levels you could not tell apart, and why.
+4. Any word in the row that could be read two ways.
 ```

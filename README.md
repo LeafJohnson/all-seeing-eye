@@ -7,13 +7,13 @@ Write "all seeing" in a chat inside your project. It then:
 1. reads everything about the project;
 2. confirms with you, one part at a time, that it has understood it;
 3. agrees the themes to grade and the pass mark with you;
-4. researches what "good" means for each theme, from primary sources;
-5. has fresh graders grade every theme, with evidence;
+4. researches what "good" means for each theme, from primary sources: the principles, how each can be measured, and which ones the others rest on;
+5. has measuring tools built for anything that cannot be seen by looking, then has fresh graders grade every theme, with evidence;
 6. shows you the grade and asks before it changes anything;
 7. fixes one thing at a time, the most basic first, has each fix checked for shortcuts and graded again, and keeps going by itself until the theme reaches your pass mark;
 8. writes a record of the run.
 
-Nothing in your project changes before you have seen the grade and said yes. A small guard script enforces that.
+Nothing in your project changes before you have seen the grade and said yes, and a small guard script enforces that. The one exception is measuring tools: the skill may add them to the project in a folder of their own, `All Seeing Eye tools`, where they only watch. It tells you what it added and how to remove it.
 
 ## Install
 

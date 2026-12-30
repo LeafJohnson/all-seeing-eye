@@ -85,7 +85,7 @@ Wait for the owner to correct the summary, to add, drop, rename or weight themes
 
 **Reuse.** A research note that already exists is reused only if all three hold: the theme's question and scope are the same; its "Researched on" date is less than twelve months old, or less than six months when the field changes quickly (software tools, game engines, AI, or any note that names a version of a tool); and a quick check finds nothing that overturns it. The quick check is three searches for a breakthrough, a groundbreaking new technology, or a new major version of a standard or tool the note names, since that date. Then add "Checked, still current" with today's date to the note. Otherwise research it again, and give the reason in the new note's "Written because" line: too old, the question changed, or what the quick check found. Six months is a judgement: research gives a year for slow fields and no figure for fast ones.
 
-**Research.** First check that the `research` skill is installed, as step 2 does for `grilling`. If it is not, read its copy in [backups.md](backups.md), work from that, and tell the owner what that file says to tell them before the helpers start. Follow the `research` skill: one helper per theme, all started together. Give each the research brief from [templates.md](templates.md), filled in. The brief states the question and the owner's goals. It never says how the project does things now, what you expect to be found, or what you think of the project.
+**Research.** First check that the `research` skill is installed, as step 2 does for `grilling`. If it is not, read its copy in [backups.md](backups.md), work from that, and tell the owner what that file says to tell them before the helpers start. Follow the `research` skill: one helper per theme, all started together. Give each the research brief from [templates.md](templates.md), filled in. The brief states the question and the owner's goals. It never says how the project does things now, what you expect to be found, or what you think of the project. It also asks, for each principle, how the sources say it is observed or measured, and whether a grader could see it directly: step 5 writes each row's check from that, and a check with no source behind it has to be told apart from one that has. It asks too which principles the sources treat as fundamental, and which principles rest on which: step 5 lists those rows first and step 7 fixes them first, so that the order of the work comes from the research and not from your own view of what matters.
 
 **Check.** When a note is written, start a second helper that did not write it. Give it the link check brief from [templates.md](templates.md), filled in, and nothing else. It opens every link, confirms the page says what the note claims, and labels any claim that fails as UNCONFIRMED in the note. It deletes nothing. A note is ready only after this check.
 
@@ -102,6 +102,8 @@ A row is about a real quality of the work, not a count of something easy to coun
 
 No two rows check the same thing, because a grader blurs rows that overlap. Before saving, test each row: for each of its levels, name the file or behaviour that would prove it. If you cannot name one, or two rows would be proved by the same thing, rewrite the row.
 
+**Fundamental rows.** A row whose principle the research note marks as fundamental is marked "(fundamental)" in the rubric. Each theme lists its fundamental rows first, then the others, each after the principles its "Rests on" line names. Mark only what the note marks: where it says "No source says", the row is not marked, because the mark sends every fix to that row first and has to rest on more than your own view. A fundamental row counts towards the grade exactly as any other row does; the mark sets the order of the work, not the weight.
+
 **Unconfirmed claims.** A principle whose only support is labelled UNCONFIRMED in its research note does not become a row: nobody checked it, so the project should not be graded against it. List it in the report's Limits as "not graded, source unconfirmed". A row that leans partly on an unconfirmed claim is labelled "(part unconfirmed)" in the rubric and in the report. If a batch would pass with that row counted and fail without it, or the other way round, tell the owner and let them decide.
 
 | Level | Meaning | Counts as |
@@ -113,7 +115,25 @@ No two rows check the same thing, because a grader blurs rows that overlap. Befo
 
 A half level counts midway: 2.5 is 50%, 3.5 is 83%.
 
-Save the rubric now (rule 2).
+**Where each check comes from.** Write a row's check from the "How it is observed" line of its principle in the research note. Where the note says no source was found, write the check yourself and put "(check not from a source)" after it, in the rubric and in the report. A check someone made up may be a sound one, but the owner should be able to tell the researched checks from the others.
+
+**Measuring tools.** Some qualities cannot be seen by a grader who looks at the project: how a movement feels, a fault that shows only now and then, something too fast to watch. The research note's "Seen directly?" line says which. A grader who cannot see a thing guesses at it, and without a way to see it you cannot tell whether a fix worked. For each such row, have a measuring tool built before the rubric is saved: something that turns the quality into a reading anyone can take the same way, such as a script that records and counts, a test that makes the fault happen on demand, or a slowed-down recording.
+
+- **A fresh helper builds it,** with the tool builder brief ([templates.md](templates.md), section 18). You will make the fixes later, and whoever makes the fixes must not also shape what the fixes are measured by.
+- **It goes in a folder named `All Seeing Eye tools` inside the project,** or, for a project held in a connected tool, in one container of that name there. Register the folder with the guard as writable: `node guard.js --register "<the project's folder>" "<the tools folder>"`. A measuring tool is the one thing a run may add to a project before the owner's yes in step 6 (rule 1), because without it the grade the owner is asked to act on would rest on guesses.
+- **A tool only adds, and only watches.** It never changes, moves or removes anything already in the project, and the project behaves the same when the tool is not being run. If a tool cannot work without changing something that is there, stop and ask the owner.
+- **Tell the owner** in one line per tool what was added, where it is and how to remove it, and name the tool in the row's check: what to run and what reading to take.
+
+**Check each tool before it counts.** A tool that measures the wrong thing is worse than none, because every fix will be aimed at it.
+
+- **Where a person can see or feel the thing:** show the owner three cases of the thing itself, such as three recordings or three runs, and ask a plain question about them, such as "which of these looks worst, and which best?". Do not show them the tool's readings, and never ask them to read numbers or code: they are judging the thing, not the tool. Then compare their answer with the tool's readings of the same three cases. If the tool puts the three in a different order from the owner, have the tool built again by a fresh helper and check it again. Wait for the owner's answer.
+- **Where nothing can be shown,** such as a fault that happens one time in fifty: give the tool one case known to be bad and one known to be good, made in a copy outside the project, and see that it tells them apart.
+
+Write how each tool was checked, and the result, beside it in the rubric.
+
+**Practice round.** Before the rubric is saved, have its wording tried. For each theme, give two fresh helpers the practice brief ([templates.md](templates.md), section 19) and that theme's rows. They do not give a level and do not say how the project does: the rubric is not saved yet, and a level seen now could bend it (rule 2). Each says, row by row, how they would carry out the check, whether it could be carried out, and which levels they could not tell apart. Where the two would do different things, or either could not carry a check out or could not tell two levels apart, reword the row and try that row once more with two new helpers. Reword only to make a row clearer; what it asks for stays the same. Two tries are the limit: a third seldom settles what two did not, and each one costs a round of helpers. After the second try, save the rubric as it stands. List under its "Practice round" line every row on which a helper still could not carry out the check or tell two levels apart, and put the same list in the report's Limits, so the owner knows which rows two graders may read differently.
+
+Save the rubric now (rule 2), and the measuring tools with it. From here neither a row nor a tool changes. If a tool is later found to be wrong, tell the owner, with the reason; have it built again by a fresh helper; save a new dated rubric; and grade again every row that used it. A tool is never mended quietly, and never as part of a fix.
 
 **Grading.** One row per grader. A grader who has just judged one row carries that view into the next, and when groups of four rows were tested against single rows, two rows in eight came out a whole level apart ([tests.md](tests.md)). Start one grader helper per row, all together, so that the level of one row cannot pull on another. Give each the grader brief from [templates.md](templates.md), filled in, and nothing else. In its "Do not open" line, name the run's folder, the project's change log, and every note that records what was changed or how the project was graded before, so that no grader can learn what a fix was or what an earlier grader said. Save what each returns in the run's folder, in the grading results layout from [templates.md](templates.md), section 12, which has the rubric's file name at the top.
 
@@ -143,7 +163,9 @@ Save `Grade YYYY-MM-DD.md` from the report template in [templates.md](templates.
 
 Two worked entries are in [templates.md](templates.md), section 14.
 
-Group the list by theme, because a batch is one theme (step 7). Put first a theme that another theme's fixes rest on; then the theme whose rows serve the owner's highest-ranked goal; between two such themes, the lower-graded one comes first. Inside a theme, put the most basic fix first, by the three tests in step 7, then by the owner's goals, then by gain for the effort. Write beside each fix why it sits where it does, so the owner can see that the order was reasoned and not guessed. Draw a line where the gain of a fix falls under two points, and label it "small gains below here".
+Group the list by theme, because a batch is one theme (step 7). Put first a theme that another theme's fixes rest on; then the theme whose rows serve the owner's highest-ranked goal; between two such themes, the lower-graded one comes first. Inside a theme, put the most basic fix first, by the tests in step 7, then by the owner's goals, then by gain for the effort. Write beside each fix why it sits where it does, so the owner can see that the order was reasoned and not guessed. Draw a line where the gain of a fix falls under two points, and label it "small gains below here".
+
+**Measuring tools.** List in the report every measuring tool that step 5 added to the project: the rows that use it, where it is, how it was checked and how to remove it.
 
 **The pass mark.** Show the pass mark the owner set in step 3 beside the grade, and copy it to the top of the fix plan with its date and the owner's words. Do not ask for it again here: a pass mark chosen after the grade is seen can be bent to fit it. If the owner changes it now, say back which themes that moves above or below it, and record their words and the date.
 
@@ -151,7 +173,7 @@ Group the list by theme, because a batch is one theme (step 7). Put first a them
 
 Where the owner disagrees with the graders on a row, have that row graded again by a fresh grader, who is not told the owner's view, and report all the levels. If the owner disagrees on two of the three rows, say plainly that the grading cannot be trusted yet, and ask whether to grade everything again before any fixing.
 
-**The question.** In the chat, give the grade, the theme table and the three rows that cost the most. Give the three spot-check rows in the message itself, each with where to look and what the owner should see: a row named without those two things cannot be checked. Then say which theme is the first batch, what will change if they agree, what could go wrong, and how it would be undone. Say what their yes covers, so they know what they are agreeing to: that whole theme, with the fixes going in one at a time, the most basic first, and the run carrying on by itself until the theme reaches the pass mark. Name the five cases in which it will still stop and ask (step 7). Then ask: "Start fixing <the first theme>?" and wait.
+**The question.** In the chat, give the grade, the theme table and the three rows that cost the most. Name every row marked fundamental that is below its level, and say that those are fixed first. Give the three spot-check rows in the message itself, each with where to look and what the owner should see: a row named without those two things cannot be checked. Then say which theme is the first batch, what will change if they agree, what could go wrong, and how it would be undone. Say what their yes covers, so they know what they are agreeing to: that whole theme, with the fixes going in one at a time, the most basic first, and the run carrying on by itself until the theme reaches the pass mark. Name the cases in which it will still stop and ask (step 7). Then ask: "Start fixing <the first theme>?" and wait.
 
 ## 7. Fix one batch until it reaches the pass mark, then the next
 
@@ -161,19 +183,20 @@ Only on the owner's yes. Their yes to "Start fixing <theme>?" covers whatever it
 
 **One fix at a time, the most basic first** (rule 10). The fix list from step 6 is already in this order; keep to it, and put any fix added later in its place by the same tests. One fix is more basic than another when, taking these in order:
 
-1. another fix on the list cannot work, or cannot be checked, until it is in;
-2. it removes a cause that more than one row suffers from;
-3. it changes something other parts of the project are built on.
+1. it is for a row marked fundamental that is below its level. Nothing else in the theme makes up for a fundamental principle that fails, so it is put right before anything is built on it;
+2. another fix on the list cannot work, or cannot be checked, until it is in;
+3. it removes a cause that more than one row suffers from;
+4. it changes something other parts of the project are built on.
 
-Where none of the three tells two fixes apart, the owner's ranked goals decide, then gain for the effort.
+Where none of these tells two fixes apart, the owner's ranked goals decide, then gain for the effort.
 
 **A fix is solved** when both hold: the row it aimed at has reached the level the plan predicted, and no row is worse. The next fix does not start until the current one is solved. Fixes stacked on an unsolved one hide which of them failed.
 
 An attempt is one try at one fix. For each attempt:
 
 1. **Keep the undo.** Copy everything you are about to change into the run's folder.
-2. **Plan.** Add the attempt to `Fix plan YYYY-MM-DD.md` from the template before changing anything: the fix; why it comes now (which of the three tests, or the goal); the cause, which is why the row fell short, taken from the grader's evidence; what the owner will be able to do or see afterwards; the row it should raise and the level it should reach; and one thing the owner can look at or try. A fix aims at one row, or at the rows that share its one cause. A cause that is not written down cannot be checked.
-3. **Fix.** Make the one fix, so that the cause is gone. Work from what the grader found (its evidence and what was missing), not from the wording of the rubric's top level. Where there is a choice, make the fix that gives the project the ability it lacks, not one that limits what it does so the fault cannot show: a limit leaves the project unable to do the thing, only quieter about it. A limit is the right fix only when the cause is itself a missing limit, such as input that should never have been accepted; say so in the plan.
+2. **Plan.** Add the attempt to `Fix plan YYYY-MM-DD.md` from the template before changing anything: the fix; why it comes now (which of the tests above, or the goal); the cause, which is why the row fell short, taken from the grader's evidence; what the owner will be able to do or see afterwards; the row it should raise and the level it should reach; and one thing the owner can look at or try. A fix aims at one row, or at the rows that share its one cause. A cause that is not written down cannot be checked.
+3. **Fix.** Make the one fix, so that the cause is gone. Work from what the grader found (its evidence and what was missing), not from the wording of the rubric's top level. Where there is a choice, make the fix that gives the project the ability it lacks, not one that limits what it does so the fault cannot show: a limit leaves the project unable to do the thing, only quieter about it. A limit is the right fix only when the cause is itself a missing limit, such as input that should never have been accepted; say so in the plan. Never change a measuring tool or a row's check as part of a fix (rule 2): a fix that moves the measure has fixed nothing.
 4. **Record the change, out of the graders' reach.** As you go, write what changed and how to undo it in the run's folder, from the change record template ([templates.md](templates.md), section 15). The project's own change log and notes wait until the re-grade of the other rows is saved, because a grader who reads what was fixed is no longer judging the project as it stands.
 5. **Have the fix checked for a shortcut.** Before any grader sees the fix, start a shortcut checker: a fresh helper that is neither you nor a grader. Give it the shortcut check brief ([templates.md](templates.md), section 16) and nothing else: the grader's evidence, the written cause and the change. It is not told the level hoped for. It answers "removes the cause", "hides it" or "cannot tell". Only "removes the cause" goes on to the graders. On either of the other two, go back to 3 and make the fix again, so that the cause is gone. You made the fix and want it to pass, so you are the wrong one to judge it.
 6. **Re-grade.** New grader helpers get the same grader brief, the same saved rubric and the project as it is now. They are not told what was fixed. Grade twice, as in step 5, the row the fix aimed at and every row in any theme that shares files or features with what changed.
@@ -192,14 +215,14 @@ An attempt is one try at one fix. For each attempt:
 
 **After each attempt, tell the owner in one line and go on.** For example: "Fix 2 of 6 is solved: row 2.3 is at level 4. The theme is at 71%, pass mark 85%. Next is fix 3." Put no question in it. The owner can step in whenever they like, and is not made to answer for the run to continue.
 
-**When a fix is solved** and the script printed NOT PASSED, start the next fix on the list at 1, without asking. If the list for this theme is used up and the theme is still below the pass mark, write fixes for the rows still short, put them in order by the three tests, and go on: the owner's yes covers them.
+**When a fix is solved** and the script printed NOT PASSED, start the next fix on the list at 1, without asking. If the list for this theme is used up and the theme is still below the pass mark, write fixes for the rows still short, put them in order by the same tests, and go on: the owner's yes covers them.
 
 **When a fix missed,** do not ask the owner whether to go on, and never make the same fix again.
 
 - A row that is worse comes first. Correct the fix or undo it, and re-grade that row until it is back at its earlier level. Never ask the owner to accept a drop.
 - Write in the fix plan why the fix missed, from the new graders' evidence.
 - Say which of two things the next attempt is. **Deeper:** the cause you wrote down has a more basic cause behind it, and the next attempt removes that one. **A different approach:** the cause was right, and the change did not remove it. An attempt that is neither of these is the same fix again.
-- After three misses on one row, and again after every third, have the attempts reviewed before the next one. Start a fresh helper with the review brief ([templates.md](templates.md), section 17). It reads every attempt at that row and answers three things: whether the written cause is wrong, whether any attempt shows a sign of a shortcut, and whether the row can reach its level at all without changing one of the owner's goals. Write its findings in the fix plan and let the next attempt follow them. Shortcuts tend to begin after several failed tries, so that is when someone who made none of the fixes looks.
+- After three misses on one row, and again after every third, have the attempts reviewed before the next one. Start a fresh helper with the review brief ([templates.md](templates.md), section 17). It reads every attempt at that row and answers four things: whether the written cause is wrong, whether any attempt shows a sign of a shortcut, whether the row can reach its level at all without changing one of the owner's goals, and whether the row's check and its measuring tool still show the quality the row is about. A fix can work and still read as a miss when the measure is the part that is wrong. Write its findings in the fix plan and let the next attempt follow them. Shortcuts tend to begin after several failed tries, so that is when someone who made none of the fixes looks.
 - Then start again at 1.
 
 **When the script prints PASSED** for an attempt, the pass mark looks reached, on levels that are partly carried over. Check it in full before the batch is called passed. Grade every row of the batch's theme twice, as in step 5, and grade once every row in the other themes that this batch has not re-graded yet, so that every row of the rubric has been looked at since the batch began and nothing that got worse is carried into the next one; a row there that comes back at a different level gets a second grader before it is judged. If the theme would pass with one grader's level for a row and fail with the other's, a third grader grades that row first and the middle level counts, so that a pass never rests on a row two graders disagree about. Judge the rows as in 7, write a grading results file and run the script again. On PASSED the batch has passed. On NOT PASSED, a row that is worse is handled as a miss, and the rows still short get fixes of their own, in order, as above.
@@ -210,16 +233,19 @@ An attempt is one try at one fix. For each attempt:
 - A fix would reach outside the parts of the project the theme covers, or would remove something the owner uses (rule 6).
 - The shortcut checker has sent the same fix back twice running, or the review found a sign of a shortcut in an attempt that was already graded. Either means the run is working towards the grade and not the project.
 - The review concludes that a row cannot reach its level without changing one of the owner's goals.
+- The review concludes that a row's check or measuring tool no longer shows the quality it was written for. Neither may be changed inside a run (rule 2): tell the owner what the review found and what a new dated rubric would change.
 - The owner set a limit on attempts in step 3, and a row has reached it.
 
 **If the batch passed,** show the owner the result and ask before starting the next batch: "Start fixing <the next theme>?". Their yes to one theme does not cover the next.
 
 **Only the owner ends a batch early** (rule 9). They may say stop, skip to the next batch, or change the pass mark. Say back what that leaves below the pass mark, ask them to confirm, and record their words and the date in the report.
 
-**Requests in the middle of a run.** When the owner asks for a change while a batch is open, do not make it straight away. If it would improve something the rubric grades, add it to the fix list under its theme, in its place by the three tests. Otherwise add it to the project's wish list, or to the "Waiting" table in the fix plan when the project has none, and do not grade it. Tell the owner where it went.
+**Requests in the middle of a run.** When the owner asks for a change while a batch is open, do not make it straight away. If it would improve something the rubric grades, add it to the fix list under its theme, in its place by the same tests. Otherwise add it to the project's wish list, or to the "Waiting" table in the fix plan when the project has none, and do not grade it. Tell the owner where it went.
 
 ## 8. Write the run record
 
 Remove this run from the guard (`node guard.js --remove`, as "The guard" says).
+
+Ask the owner whether the measuring tools stay in the project or are removed, and do as they say; a tool that stays is listed in the run record with how to remove it.
 
 Save a run record in the run's folder from the template in [templates.md](templates.md), whether or not anything was fixed. If this file or the research brief has changed since the last run record, also run the research test set in [tests.md](tests.md) and record how the results compare. Before step 5 is ever changed to give a grader more than one row, run the grouped grading test there.
