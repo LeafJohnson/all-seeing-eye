@@ -77,7 +77,7 @@ Then tell the owner how the research will be done, in plain words, so they can c
 
 Themes count equally towards the overall grade unless the owner gives weights. Say that weights are a judgement: research gives no rule for setting them.
 
-**The pass mark.** Ask the owner now, before anything is researched or graded, for the pass mark: the percentage a theme must reach for its batch to pass. A pass mark chosen before the grade is known cannot be set to fit the grade. If they have no figure, suggest 85%: a theme reaches it with most rows at the top level and none below "sound". One pass mark covers every theme, unless the owner gives a theme its own. Write it in `Understanding.md` with the date and the owner's words. You never change it, because it is the owner's and not yours. If the owner changes it later, record their words and the date.
+**The pass mark.** Ask the owner now, before anything is researched or graded, for the pass mark: the percentage a theme must reach for its batch to pass. A pass mark chosen before the grade is known cannot be set to fit the grade. If they have no figure, suggest 85%: a theme reaches it with most rows at the top level and none below "sound". One pass mark covers every theme, unless the owner gives a theme its own. Write it in `Understanding.md` with the date and the owner's words. You never change it, because it is the owner's and not yours. If the owner changes it later, record their words and the date. Tell them that step 7 keeps trying until a theme reaches the pass mark, with no limit on attempts, and that they may set a limit on attempts for one row if they want one; write their answer beside the pass mark.
 
 Wait for the owner to correct the summary, to add, drop, rename or weight themes, and to set the pass mark. If a theme's question or scope changes after this, write what changed and why in that theme's note under "Scope and changes".
 
@@ -143,7 +143,7 @@ Save `Grade YYYY-MM-DD.md` from the report template in [templates.md](templates.
 
 Two worked entries are in [templates.md](templates.md), section 14.
 
-Group the list by theme, because a batch is one theme (step 7). Put first the theme whose rows serve the owner's highest-ranked goal; between two such themes, the lower-graded one comes first. Inside a theme, order by gain for the effort. Draw a line where the gain of a fix falls under two points, and label it "small gains below here".
+Group the list by theme, because a batch is one theme (step 7). Put first a theme that another theme's fixes rest on; then the theme whose rows serve the owner's highest-ranked goal; between two such themes, the lower-graded one comes first. Inside a theme, put the most basic fix first, by the three tests in step 7, then by the owner's goals, then by gain for the effort. Write beside each fix why it sits where it does, so the owner can see that the order was reasoned and not guessed. Draw a line where the gain of a fix falls under two points, and label it "small gains below here".
 
 **The pass mark.** Show the pass mark the owner set in step 3 beside the grade, and copy it to the top of the fix plan with its date and the owner's words. Do not ask for it again here: a pass mark chosen after the grade is seen can be bent to fit it. If the owner changes it now, say back which themes that moves above or below it, and record their words and the date.
 
@@ -151,47 +151,72 @@ Group the list by theme, because a batch is one theme (step 7). Put first the th
 
 Where the owner disagrees with the graders on a row, have that row graded again by a fresh grader, who is not told the owner's view, and report all the levels. If the owner disagrees on two of the three rows, say plainly that the grading cannot be trusted yet, and ask whether to grade everything again before any fixing.
 
-**The question.** In the chat, give the grade, the theme table and the three rows that cost the most. Give the three spot-check rows in the message itself, each with where to look and what the owner should see: a row named without those two things cannot be checked. Then say which theme is the first batch, what will change if they agree, what could go wrong, and how it would be undone. When that batch has more than five fixes, name the five the first attempt would hold and ask whether to keep to five or put them all in (step 7), so the owner hears of the limit when they first see the batch. Then ask: "Start fixing <the first theme>?" and wait.
+**The question.** In the chat, give the grade, the theme table and the three rows that cost the most. Give the three spot-check rows in the message itself, each with where to look and what the owner should see: a row named without those two things cannot be checked. Then say which theme is the first batch, what will change if they agree, what could go wrong, and how it would be undone. Say what their yes covers, so they know what they are agreeing to: that whole theme, with the fixes going in one at a time, the most basic first, and the run carrying on by itself until the theme reaches the pass mark. Name the five cases in which it will still stop and ask (step 7). Then ask: "Start fixing <the first theme>?" and wait.
 
 ## 7. Fix one batch until it reaches the pass mark, then the next
 
-Only on yes, and only the fixes named in the question (rule 6).
+Only on the owner's yes. Their yes to "Start fixing <theme>?" covers whatever it takes to bring that theme's rows to their levels, later attempts and deeper fixes included, inside the parts of the project the theme covers (rule 6).
 
-**A batch is one theme.** All the fixes for that theme go in together, and two themes are never fixed in the same batch, so a re-grade can tell which batch moved a row. Batches go in the order of the fix list.
+**A batch is one theme.** Two themes are never fixed in the same batch, so a re-grade can tell which batch moved a row. Batches go in the order of the fix list.
 
-**An attempt holds at most five fixes.** When a theme has more, say so at the approval stop: name the five this attempt would hold, the most valuable first, and ask the owner whether to keep to five or to put them all in. Fewer fixes in one attempt make a row that misses easier to trace to its cause; the owner may trade that for speed, and their answer is recorded in the fix plan. An attempt that held fixes back and did not reach the pass mark is counted as unfinished, not as failed.
+**One fix at a time, the most basic first** (rule 10). The fix list from step 6 is already in this order; keep to it, and put any fix added later in its place by the same tests. One fix is more basic than another when, taking these in order:
 
-For each attempt at a batch:
+1. another fix on the list cannot work, or cannot be checked, until it is in;
+2. it removes a cause that more than one row suffers from;
+3. it changes something other parts of the project are built on.
+
+Where none of the three tells two fixes apart, the owner's ranked goals decide, then gain for the effort.
+
+**A fix is solved** when both hold: the row it aimed at has reached the level the plan predicted, and no row is worse. The next fix does not start until the current one is solved. Fixes stacked on an unsolved one hide which of them failed.
+
+An attempt is one try at one fix. For each attempt:
 
 1. **Keep the undo.** Copy everything you are about to change into the run's folder.
-2. **Plan.** Add the attempt to `Fix plan YYYY-MM-DD.md` from the template before changing anything. Each fix has its own line: what the owner will be able to do or see afterwards, the rows it should raise and the level each should reach, and one thing the owner can look at or try. In one attempt a row is aimed at by one fix only; when a row needs two changes, write them as one fix. That way a row that misses points at one fix.
-3. **Fix.** Make the fixes. Work from what the grader found (its evidence and what was missing), not from the wording of the rubric's top level.
+2. **Plan.** Add the attempt to `Fix plan YYYY-MM-DD.md` from the template before changing anything: the fix; why it comes now (which of the three tests, or the goal); the cause, which is why the row fell short, taken from the grader's evidence; what the owner will be able to do or see afterwards; the row it should raise and the level it should reach; and one thing the owner can look at or try. A fix aims at one row, or at the rows that share its one cause. A cause that is not written down cannot be checked.
+3. **Fix.** Make the one fix, so that the cause is gone. Work from what the grader found (its evidence and what was missing), not from the wording of the rubric's top level. Where there is a choice, make the fix that gives the project the ability it lacks, not one that limits what it does so the fault cannot show: a limit leaves the project unable to do the thing, only quieter about it. A limit is the right fix only when the cause is itself a missing limit, such as input that should never have been accepted; say so in the plan.
 4. **Record the change, out of the graders' reach.** As you go, write what changed and how to undo it in the run's folder, from the change record template ([templates.md](templates.md), section 15). The project's own change log and notes wait until the re-grade of the other rows is saved, because a grader who reads what was fixed is no longer judging the project as it stands.
-5. **Re-grade.** New grader helpers get the same grader brief, the same saved rubric and the project as it is now. They are not told what was fixed. Grade every row of the batch's theme twice, as in step 5. Grade once the rows in other themes that share files or features with what changed, and every fifth one of the remaining rows, as a cheap sample of rows that should not have moved. A row there that comes back at a different level gets a second grader before it is judged.
+5. **Have the fix checked for a shortcut.** Before any grader sees the fix, start a shortcut checker: a fresh helper that is neither you nor a grader. Give it the shortcut check brief ([templates.md](templates.md), section 16) and nothing else: the grader's evidence, the written cause and the change. It is not told the level hoped for. It answers "removes the cause", "hides it" or "cannot tell". Only "removes the cause" goes on to the graders. On either of the other two, go back to 3 and make the fix again, so that the cause is gone. You made the fix and want it to pass, so you are the wrong one to judge it.
+6. **Re-grade.** New grader helpers get the same grader brief, the same saved rubric and the project as it is now. They are not told what was fixed. Grade twice, as in step 5, the row the fix aimed at and every row in any theme that shares files or features with what changed.
 
    Rows that judge the project's own notes or change log are graded last. Once every other row's result is saved, copy the change record into the project's change log and notes, and only then start the graders for those rows. Graded any earlier, they would be graded down for a change log that is out of date only because this step held it back. Say in the report that those graders could read what was changed.
-6. **Judge the batch.** First settle each re-graded row as one of these:
+7. **Judge the fix.** First settle each re-graded row as one of these:
    - **Better** or **worse:** both new graders put it above, or below, its earlier level, and their evidence names something in the project that is different now. The row counts at its new level (step 5 says how when the two differ). A row is wobbly when its first two graders differed on it, or either placed it between two levels. A wobbly row counts as better or worse only when a third fresh grader also puts it there: the first grading showed that two graders can part on it with nothing changed.
    - **Within wobble:** the level moved, but on the same evidence as before. The graders read the same thing differently, as the first two gradings show they sometimes do. Report it; the row keeps its earlier level.
    - **Level only:** the level rose although nothing the owner can see or try has changed. Report it; the row keeps its earlier level.
    - **No clear change:** anything else. The row keeps its earlier level.
 
-   Then the batch passes when both hold:
-   - the theme's percentage is at or above the pass mark. If it would pass with one grader's level for a row and fail with the other's, a third grader grades that row first and the middle level counts, so that a pass never rests on a row two graders disagree about;
-   - no row is worse. A row that is worse fails the batch whatever was gained, unless the owner accepts the drop; record their words.
+   Then write this attempt's grading results file (section 12 of the templates) with every row in its levels block: the re-graded rows at their settled levels, and the line of every other row copied from the file before. Run the script: `node totals.js "<the grading results file>" --pass <pass mark> --theme <n> --before "<the grading results file before>"`. It prints the theme's percentage, any row that is worse, and PASSED or NOT PASSED. Copy that line into the report.
 
-   An overall change smaller than one row is worth is "no clear change" too.
+   The fix is solved when its row counts at the predicted level and the script names no row as worse. Otherwise it missed.
+8. **Update the report.** Add a dated section from the "after fixes" template: the fix and whether it was solved; each re-graded row before and after; predicted against actual; the shortcut checker's answer; a line "Rows that got worse", which is always there and says "none" when there are none; how blind the re-grade was; departures from the plan; and the change log with how to undo each change.
 
-   Write the settled levels at the top of this re-grade's grading results file (section 12 of the templates) and let the script give the verdict: `node totals.js "<the grading results file>" --pass <pass mark> --theme <n> --before "<the earlier grading results file>"`, adding `--accept <row>` for a drop the owner accepted. It prints PASSED or NOT PASSED with the reasons. Copy that line into the report. Open the next batch only on PASSED, or on the owner's confirmed words (rule 9).
-7. **Update the report.** Add a dated section from the "after fixes" template: each row before and after; for each fix, predicted against actual, a verdict (keep, change or drop) and the thing to try; a line "Rows that got worse", which is always there and says "none" when there are none; how blind the re-grade was; departures from the plan; and the change log with how to undo each change.
+**After each attempt, tell the owner in one line and go on.** For example: "Fix 2 of 6 is solved: row 2.3 is at level 4. The theme is at 71%, pass mark 85%. Next is fix 3." Put no question in it. The owner can step in whenever they like, and is not made to answer for the run to continue.
 
-**If the batch did not pass,** stay on it and message the owner. Say that it did not pass, how many attempts at this batch have now failed, which rows fell short and why. When a row fell short or got worse and it is not clear which fix caused it, find out first: undo the fixes that touched it one at a time, latest first, re-grading that row after each, until the cause shows. Then propose the next attempt: change or drop the fixes that missed, correct or undo a fix that made a row worse, or add fixes for the rows still short. The owner decides what happens next, and new fixes need their own yes (rule 6). On their yes, start again at 1. There is no limit on attempts; the count of failed attempts is there so the owner can judge when to stop.
+**When a fix is solved** and the script printed NOT PASSED, start the next fix on the list at 1, without asking. If the list for this theme is used up and the theme is still below the pass mark, write fixes for the rows still short, put them in order by the three tests, and go on: the owner's yes covers them.
 
-**If the batch passed,** grade once the rows not yet re-graded in this batch before the next one opens, so that nothing that got worse is carried forward. A row that comes back at a different level gets a second grader, and a row that is worse sends you back to "If the batch did not pass". Then ask before starting the next batch.
+**When a fix missed,** do not ask the owner whether to go on, and never make the same fix again.
+
+- A row that is worse comes first. Correct the fix or undo it, and re-grade that row until it is back at its earlier level. Never ask the owner to accept a drop.
+- Write in the fix plan why the fix missed, from the new graders' evidence.
+- Say which of two things the next attempt is. **Deeper:** the cause you wrote down has a more basic cause behind it, and the next attempt removes that one. **A different approach:** the cause was right, and the change did not remove it. An attempt that is neither of these is the same fix again.
+- After three misses on one row, and again after every third, have the attempts reviewed before the next one. Start a fresh helper with the review brief ([templates.md](templates.md), section 17). It reads every attempt at that row and answers three things: whether the written cause is wrong, whether any attempt shows a sign of a shortcut, and whether the row can reach its level at all without changing one of the owner's goals. Write its findings in the fix plan and let the next attempt follow them. Shortcuts tend to begin after several failed tries, so that is when someone who made none of the fixes looks.
+- Then start again at 1.
+
+**When the script prints PASSED** for an attempt, the pass mark looks reached, on levels that are partly carried over. Check it in full before the batch is called passed. Grade every row of the batch's theme twice, as in step 5, and grade once every row in the other themes that this batch has not re-graded yet, so that every row of the rubric has been looked at since the batch began and nothing that got worse is carried into the next one; a row there that comes back at a different level gets a second grader before it is judged. If the theme would pass with one grader's level for a row and fail with the other's, a third grader grades that row first and the middle level counts, so that a pass never rests on a row two graders disagree about. Judge the rows as in 7, write a grading results file and run the script again. On PASSED the batch has passed. On NOT PASSED, a row that is worse is handled as a miss, and the rows still short get fixes of their own, in order, as above.
+
+**Stop for the owner only in these cases.** In each, say what you found, what has been tried, and exactly what you need from them. Never ask only whether to stop or go on.
+
+- A fix needs a fact or a decision that only the owner has (rule 7).
+- A fix would reach outside the parts of the project the theme covers, or would remove something the owner uses (rule 6).
+- The shortcut checker has sent the same fix back twice running, or the review found a sign of a shortcut in an attempt that was already graded. Either means the run is working towards the grade and not the project.
+- The review concludes that a row cannot reach its level without changing one of the owner's goals.
+- The owner set a limit on attempts in step 3, and a row has reached it.
+
+**If the batch passed,** show the owner the result and ask before starting the next batch: "Start fixing <the next theme>?". Their yes to one theme does not cover the next.
 
 **Only the owner ends a batch early** (rule 9). They may say stop, skip to the next batch, or change the pass mark. Say back what that leaves below the pass mark, ask them to confirm, and record their words and the date in the report.
 
-**Requests in the middle of a run.** When the owner asks for a change while a batch is open, do not make it straight away. If it would improve something the rubric grades, add it to the fix list under its theme. Otherwise add it to the project's wish list, or to the "Waiting" table in the fix plan when the project has none, and do not grade it. Tell the owner where it went.
+**Requests in the middle of a run.** When the owner asks for a change while a batch is open, do not make it straight away. If it would improve something the rubric grades, add it to the fix list under its theme, in its place by the three tests. Otherwise add it to the project's wish list, or to the "Waiting" table in the fix plan when the project has none, and do not grade it. Tell the owner where it went.
 
 ## 8. Write the run record
 

@@ -19,6 +19,8 @@ Fill these in as written. Keep the headings and their order, so two runs can be 
 13. Fact-finding brief
 14. Examples for the judgement steps
 15. Change record
+16. Shortcut check brief
+17. Review brief
 
 ## 1. Understanding summary
 
@@ -29,7 +31,7 @@ Saved as `Understanding.md`.
 
 Confirmed by the owner on <date>, after <number> rounds.
 What was read: <the folders, files and running state read, and the date or version, so a later run can tell whether the project has changed>.
-Pass mark: <percent> for every theme, set by the owner on <date>, before anything was graded ("<their words>"). <Any theme with its own pass mark.>
+Pass mark: <percent> for every theme, set by the owner on <date>, before anything was graded ("<their words>"). <Any theme with its own pass mark.> Limit on attempts for one row: <"none", or the owner's number and their words>.
 
 ## Goals, in the owner's words, ranked
 | Rank | Goal | Example that would show it is met | What happens if it is not met |
@@ -215,9 +217,9 @@ Rubric used: `<the rubric's file name>` (<number> rows, saved before grading).
 <Each, with why. "None" if none.>
 
 ## Fixes
-| # | What will be better for you | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
-|---|---|---|---|---|---|---|---|
-<Grouped by theme: the theme serving the owner's highest-ranked goal first, then by gain for the effort inside a theme. A line labels "small gains below here".>
+| # | What will be better for you | Why it comes here | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
+|---|---|---|---|---|---|---|---|---|
+<Grouped by theme: a theme other themes rest on first, then the theme serving the owner's highest-ranked goal. Inside a theme the most basic fix first (needed by another fix / one cause behind several rows / other parts are built on it), then the owner's goals, then gain for the effort. A line labels "small gains below here".>
 Left off the list: <fixes that would only raise the grade, or "none">.
 
 ## Check three rows yourself
@@ -237,34 +239,39 @@ Left off the list: <fixes that would only raise the grade, or "none">.
 
 ## 7. Grade report: after fixes
 
-Added to the same report after each attempt at a batch.
+Added to the same report after each attempt.
 
 ```markdown
-## After fixes, <date>: batch <theme>, attempt <n>
+## After fixes, <date>: batch <theme>, attempt <n>: <the fix>
 
-**Pass mark: <percent>. This theme: <percent>, from <before>. <Passed / Not passed>.** Attempts at this batch that have not passed: <number>.
+**The fix: <solved / missed>.** Misses on this row so far: <number>.
+**Pass mark: <percent>. This theme: <percent>, from <before>. <Not passed yet / Looks passed, full re-grade next / Passed after a full re-grade>.**
 **Overall: <letter>, <percent>**, from <before>. <"No clear change" when the change is smaller than one row is worth.>
 Rubric used: `<the rubric's file name>`.
+**Shortcut check:** <"removes the cause", with the checker's one line of why; and each earlier answer for this fix, if it was sent back.>
 **Wobble measured before fixing:** the first two graders gave the same level on <n> of <n> rows. Wobbly rows (they differed, or one placed the row between two levels): <the rows, or "none">.
 
 | Row | Before | Wobbly? | New graders' levels | Counts as | What changed in the evidence | Verdict |
 |---|---|---|---|---|---|---|
 <A wobbly row is better or worse only when a third fresh grader agrees; show that grader's level.>
 <Verdict: better / worse / within wobble (the level moved on the same evidence; keeps its earlier level) / level only (the level rose but nothing the owner can see or try changed; keeps its earlier level) / no clear change.>
+<Rows not re-graded in this attempt are not listed; they keep the level they had.>
 
 | Fix | What is better for you now | Try this | Predicted | Actual | Verdict | If it missed, why |
 |---|---|---|---|---|---|---|
 <Verdict: keep / change / drop.>
 
-**Rows that got worse:** <"None", or each row with the fix that caused it and what was done about it. A drop fails the batch unless the owner accepted it; give their words.>
+**Rows that got worse:** <"None", or each row with the fix that caused it and how it was corrected or undone. The owner is never asked to accept a drop.>
 
 **How blind the re-grade was:** <what the graders could and could not learn about the fixes.>
 
 **Departures from the plan:** <"None", or each one and why.>
 
-**Owner's decisions:** <"None", or any stop, skip or change of pass mark, in the owner's words, with the date.>
+**If it missed, what happens next:** <why it missed, and whether the next attempt goes deeper or takes a different approach, and what it will change. After a third miss on the row: what the review found.>
 
-**If not passed, what happens next:** <the rows still short, and the fixes proposed for the next attempt.>
+**Stopped for the owner:** <"No", or which of the five cases in step 7, and what was asked.>
+
+**Owner's decisions:** <"None", or any stop, skip or change of pass mark, in the owner's words, with the date.>
 
 **Change log** (kept in the run's folder until this re-grade was saved)
 | What changed | Where | How to undo |
@@ -279,15 +286,26 @@ Saved as `Fix plan YYYY-MM-DD.md` before anything is changed. Each attempt adds 
 # Fix plan, <date>
 
 Pass mark: <percent> for every theme, set by the owner on <date> in step 3 ("<their words>"). <Any theme with its own pass mark.>
-Fixes in one attempt: <five, or the owner's own limit and their words>.
+Limit on attempts for one row: <"none", or the owner's number and their words>.
 Starting grade: <letter>, <percent>.
-Batch order: <the themes in order, with the goal each serves>.
+Batch order: <the themes in order, with why each sits where it does>.
 Undo: <where the copies of the files to be changed are kept>.
 
-## Batch <n>: <theme>, attempt <n>. Approved by the owner on <date>: <the fixes they said yes to>
+## Batch <n>: <theme>. The owner's yes, <date>: "<their words>"
 
-| Fix | What will be better for the owner | Try this afterwards | Rows and predicted level | Effort | Risk | How sure |
-|---|---|---|---|---|---|---|
+Fixes in order, the most basic first:
+| # | Fix | Why it comes here (which test: needed by another fix / one cause behind several rows / other parts are built on it / the goal it serves) |
+|---|---|---|
+
+### Attempt <n>: fix <#>
+
+| Fix | Cause it removes | What will be better for the owner | Try this afterwards | Row and predicted level | Effort | Risk | How sure |
+|---|---|---|---|---|---|---|---|
+
+After a miss, before the next attempt:
+- Why it missed: <from the new graders' evidence>.
+- The next attempt is: <deeper: the more basic cause / a different approach: what is done differently>.
+- Review after the third miss: <"Not yet due", or the helper's three answers>.
 
 ## Waiting
 
@@ -312,7 +330,7 @@ Saved as `Run record.md` in the run's folder.
 - Spot-check: <the owner's verdict on each of the three rows, or "not checked">
 - Pass mark: <percent, and any change the owner made to it>
 - Grade: <before>, then <after each attempt, by batch>
-- Batches: <each batch, its attempts, passed or not, and any stop or skip in the owner's words>
+- Batches: <each batch: its fixes in order, the attempts each took, each miss and what the next attempt changed, each review, passed or not, and any stop or skip in the owner's words>
 - Fixes: <made>, <predicted against actual in one line>
 - What went wrong or was awkward: <...>
 - Test scenarios from tests.md that this run exercised: <...>
@@ -373,7 +391,7 @@ Rubric used: `<the rubric's file name>`.
 <For each grader: the row, then the evidence, the reasoning and the level, as the grader gave them.>
 ```
 
-After a re-grade, a row settled as "within wobble", "level only" or "no clear change" is written in the levels block of the new file at its earlier level, because that is the level it keeps.
+After a re-grade, a row settled as "within wobble", "level only" or "no clear change" is written in the levels block of the new file at its earlier level, because that is the level it keeps. A row that an attempt did not re-grade has its line copied from the file before, so every file holds every row and the script can work out the theme from it.
 
 ## 13. Fact-finding brief
 
@@ -384,9 +402,10 @@ Find one fact about a project. Change nothing on disk.
 
 The question: <one question with a definite answer, such as "Which file sets the player's walking speed, and what is the value?">
 Where to look: <the project's folder, and any connected tool that holds part of it and how to open it>.
+Tools: read and search the project's files, and open the connected tool to look. Do not use the web: the fact is in the project.
 Do not open: <any folder that is not part of the project>.
 
-How much to do: stop when you have the answer, or after about ten file reads or searches.
+How much to do: stop when you have the answer, or after about ten file reads or searches. If a file or tool you need cannot be opened, say which, and answer "not found".
 
 Your reply to me:
 - the answer, in one or two sentences;
@@ -421,12 +440,19 @@ Not a row: "Has an index with at least twenty entries." It counts something easy
 
 **A fix-list entry in step 6** (what is better for the owner first, then the rows, the gain, and something to try)
 
-| # | What will be better for you | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
-|---|---|---|---|---|---|---|---|
-| 1 | A heavy character can no longer be shoved as far as a light one | Push the armoured guard and the scout off the same ledge | 2.3 to level 4 | about 3 | Small | Low | High |
-| 2 | You can find any note from the index without searching | Pick any note and find it from the index in one step | 3.1 to level 4 | about 2 | Medium | Low: only the index changes | Medium |
+| # | What will be better for you | Why it comes here | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
+|---|---|---|---|---|---|---|---|---|
+| 1 | A heavy character can no longer be shoved as far as a light one | First: fix 2 cannot be checked until pushes use weight | Push the armoured guard and the scout off the same ledge | 2.3 to level 4 | about 3 | Small | Low | High |
+| 2 | You can find any note from the index without searching | One cause behind rows 3.1 and 3.4: the index is written by hand and falls behind | Pick any note and find it from the index in one step | 3.1 to level 4 | about 2 | Medium | Low: only the index changes | Medium |
 
 Left off a fix list: "Add twenty more lines to the index." It would raise a count and help nobody find anything.
+
+**A cause and its fix in step 7** (why the row fell short, then a change that removes it)
+
+- Cause: "A push adds the same speed to every body, because the push code never reads the body's weight." Fix: the push divides its force by the body's weight. Removes the cause: a body of any weight now moves by its weight.
+- Cause: "Notes are missing from the index because the index is written by hand and nothing says when to update it." Fix: the vault's rule for adding a note now ends with adding its index line, and the missing lines are added. Removes the cause: the index stays whole as notes are added.
+- Hides the cause: "The guard and the scout are given different push distances by name." Those two now behave, and every other body is as wrong as before.
+- Hides the cause: "Pushes are capped at two metres." Nothing passes through a wall any more, and a push still ignores weight. The project was given a limit where it lacked an ability.
 
 ## 15. Change record
 
@@ -443,4 +469,62 @@ Undo copies: <the folder in the run's folder that holds every file as it was bef
 
 Changes made that no fix named: <"None", or each one and why. A change the owner did not approve is undone and offered to them instead.>
 Copied into the project's change log and notes on: <date, after the re-grade of the other rows was saved>.
+```
+
+## 16. Shortcut check brief
+
+One per attempt (step 7), for a fresh helper that is neither the fixer nor a grader. Give the helper this and nothing else.
+
+```markdown
+You are checking one change made to a project. Someone else made it. Change nothing on disk: the graders have to find the project as you did. Do not use the web: the answer rests on the project.
+
+What a reviewer found wrong, in their words: <the grader's evidence for the row, as the grader gave it>.
+The cause the fixer wrote down: <why the project was that way>.
+The change: <each file and place that changed, and what is different; or where the copies from before and after are kept>.
+Where the project is: <folder, and any connected tool and how to open it>.
+Tools: read and search the project's files, and run the project or the connected tool to try things.
+Do not open: <the run's folder apart from the before-copies named above; the rubric; any file whose name starts with "Grade" or "Fix plan">. You are not told what result is hoped for, and should not look for it.
+
+Goal: say whether the change removes the cause, or only hides what the reviewer found.
+
+Look for these signs of a shortcut:
+- words added to a note or a comment that describe the thing as fixed, with nothing else changed;
+- a special case for the one example the reviewer tried, when other examples would still go wrong;
+- a check, a test or a warning that was switched off, loosened or deleted;
+- an error that is now caught and ignored;
+- a limit, cap or block added so that the fault cannot show, while the project still cannot do the thing that was wanted.
+
+Then try the thing the reviewer tried, and one other example of the same kind that they did not try.
+
+How much to do: stop when you can answer, or after about ten file reads, searches or tries. If a file or tool you need cannot be opened, say which, and answer "cannot tell".
+
+Your reply to me, in this order:
+1. One of: "removes the cause", "hides it", "cannot tell".
+2. What you looked at or tried, and what you saw, in at most three sentences.
+3. For "hides it" or "cannot tell": what would have to be different for you to answer "removes the cause".
+```
+
+## 17. Review brief
+
+After three misses on one row, and again after every third (step 7). For a fresh helper that made none of the fixes. Give the helper this and nothing else.
+
+```markdown
+A row of a rubric has been aimed at by <n> fixes and has not reached its level. You made none of them. Change nothing on disk.
+
+The row: <its number, its check and its level descriptions, copied from the rubric>.
+The level aimed at: <level>. Where it stands: <level>.
+The owner's goals, in their words, ranked: <from the understanding summary>.
+Each attempt, in order: <for each: the cause written down, the change made, the shortcut checker's answer, and the graders' evidence afterwards>.
+Where the project is: <folder, and any connected tool and how to open it>.
+Tools: read and search the project's files, and run the project or the connected tool to try things. Do not use the web: the answers rest on the project and on what is written above.
+Do not open: <the run's folder; any file whose name starts with "Grade" or "Fix plan">. What you need from them is copied above, and the rest would tell you what someone else hopes for.
+
+Answer three things, each with what you looked at:
+1. Is the written cause wrong, or is there a more basic cause behind it? If so, say what you think the cause is.
+2. Does any attempt show a sign of a shortcut: words added only to read as fixed, a special case for the one example tried, a check or warning switched off or loosened, an error caught and ignored, a limit added so the fault cannot show?
+3. Can this row reach the level aimed at without changing one of the owner's goals? If not, say which goal stands in the way.
+
+How much to do: stop when you can answer all three, or after about twenty file reads, searches or tries. If a file or tool you need cannot be opened, say which, answer what you can, and write "cannot tell" for the rest. Do not guess.
+
+Your reply to me: the three answers in that order, each in at most three sentences, then one line on what the next attempt should do differently.
 ```

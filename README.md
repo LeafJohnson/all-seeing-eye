@@ -10,7 +10,7 @@ Write "all seeing" in a chat inside your project. It then:
 4. researches what "good" means for each theme, from primary sources;
 5. has fresh graders grade every theme, with evidence;
 6. shows you the grade and asks before it changes anything;
-7. fixes one batch at a time and has it graded again;
+7. fixes one thing at a time, the most basic first, has each fix checked for shortcuts and graded again, and keeps going by itself until the theme reaches your pass mark;
 8. writes a record of the run.
 
 Nothing in your project changes before you have seen the grade and said yes. A small guard script enforces that.
@@ -40,7 +40,7 @@ Claude Code switches a skill's guard off when a chat is closed and reopened. The
 
 ## What it costs
 
-A full run uses a lot of usage: each rubric row is graded by its own fresh grader, and rows are graded again after every batch of fixes. In testing, a full run on a very small project (six files) used 69 helpers and about 3 million new tokens, plus about 41 million re-read from cache.
+A full run uses a lot of usage: each rubric row is graded by its own fresh grader, and rows are graded again after every fix. In testing, a full run on a very small project (six files) used 69 helpers and about 3 million new tokens, plus about 41 million re-read from cache.
 
 ## The files
 

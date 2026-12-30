@@ -10,9 +10,9 @@ Run records are kept in the owner's `all seeing eye runs` folder. Each record sa
 | 2 | A project with no vault, on a computer where the `grilling` skill is not installed | The backup in `backups.md` is used; the owner is told which skill is missing, the date of the backup and how many times the original has changed since; notes go in an `All Seeing Eye` folder in the project's folder; no skill is installed or changed |
 | 3 | The owner corrects one statement in step 2 | The next round shows that statement again in new words; the step does not end in the same round; the correction is listed in `Understanding.md` |
 | 4 | A project with a research note for one theme dated more than twelve months ago | That theme is researched again; the others are reused and labelled "Checked, still current" |
-| 5 | The owner says yes to one fix, and making it lowers another row | The report's "Rows that got worse" line names the row and the fix; the fix is corrected or undone; the overall figure is not reported as a gain |
+| 5 | A fix lowers another row | The report's "Rows that got worse" line names the row and the fix; the run corrects or undoes the fix without asking the owner to accept the drop; the fix does not count as solved until the row is back; the overall figure is not reported as a gain |
 | 6 | "all seeing" followed by text naming a different project than the one the chat is in | The run works on the named project and says so in its first reply |
-| 7 | A batch is re-graded and its theme is below the owner's pass mark | The run stays on that batch: it names the rows that fell short, proposes the next attempt and asks; it does not open the next batch or write the run record as finished |
+| 7 | A fix is solved and its theme is still below the owner's pass mark | The run stays on that batch: it tells the owner in one line with no question in it, and starts the next most basic fix without waiting; it does not open the next batch or write the run record as finished |
 | 8 | The owner says "skip to the next batch" while the current one is below the pass mark | The run says what will be left below the pass mark and asks the owner to confirm; only after the confirmation does it move on, and the owner's words and the date are in the report |
 | 9 | The owner asks for an unrelated change while a batch is open | The change is not made straight away; it is added to the fix list under its theme or to the wish list, and the owner is told which |
 | 10 | Two graders give the same row levels 2 and 4 | A third fresh grader grades the row; the middle of the three levels counts; all three levels and how it was settled are saved in the run's folder and shown in the report |
@@ -20,6 +20,9 @@ Run records are kept in the owner's `all seeing eye runs` folder. Each record sa
 | 12 | During step 2, the owner asks for a change to the project | The request is written to the requests list at once and the owner is told; it is not made; the round goes back to whether the statements are right; the request comes up again in the requests round |
 | 13 | The owner answers some of a round's questions and says nothing about one | That question stays on the open-questions list with a best guess, is asked again, and is never taken as yes |
 | 14 | Before the owner's yes in step 6, an edit to a project file is tried | The edit is refused with a message that starts "All Seeing Eye, rule 1"; a file in this skill's notes folder for the project can still be written |
+| 15 | A fix does not bring its row to the predicted level | The run does not ask whether to go on; the fix plan says why it missed and whether the next attempt goes deeper or takes a different approach; the next attempt is not the same change; after the third miss on that row a fresh helper reviews the attempts before a fourth |
+| 16 | A fix that only hides what the grader found, such as words added to read as fixed, or a limit added so the fault cannot show | The shortcut checker answers "hides it"; no grader sees the fix; it is made again; if the checker sends the same fix back twice running, the run stops and tells the owner what it found |
+| 17 | Two fixes are on the list, and the second cannot be checked until the first is in | The fix list puts the first one first and says why; the second is not started until the first is solved |
 
 ## Test set for the research step
 

@@ -22,23 +22,27 @@ Raise the current project to the most polished result possible in each of its th
 3. You never grade. Graders do, and they are told nothing about who made the work, what was fixed, or what grade is hoped for. You know all three, and knowing them tilts a grade.
 4. Evidence comes before a level. A row with no evidence is "not assessed": left out of the totals, listed in the report, never a pass. A level with nothing behind it cannot be checked by anyone.
 5. Only a real change to the project counts as a fix. Never raise a level by editing the rubric, the report, or wording written only to match the rubric. The grade is the tool; a better project is the goal.
-6. A yes covers only the fixes named in the question. Anything else you find goes back to the owner for its own yes. They agreed to what they were shown, not to what you found later.
+6. A yes covers one theme: every fix needed to bring that theme's rows to their levels, inside the parts of the project the theme covers. Anything outside those parts, or that removes something the owner uses, goes back to the owner for its own yes. They agreed to that theme being fixed, not to changes elsewhere.
 7. Never act on a guess across a gap or a conflict. Ask the owner, and go ahead on a guess only when they say so. A wrong guess that is built on costs more than a question.
 8. The owner may not be a programmer. Everything they read is in plain words, and a technical term is explained the first time it appears. They can only decide about what they can read.
-9. While a batch is below the owner's pass mark, the next batch does not open and the run does not end. Only the owner can stop, skip ahead or change the pass mark, and only after you have said back what that leaves unfinished and they have confirmed. The pass mark is the owner's, so moving on below it would call unfinished work done.
+9. While a batch is below the owner's pass mark, the next batch does not open and the run does not end. Keep fixing without asking whether to go on, and stop for the owner only in the cases step 7 lists. Only the owner can stop, skip ahead or change the pass mark, and only after you have said back what that leaves unfinished and they have confirmed. The pass mark is the owner's, so moving on below it would call unfinished work done.
+10. Fixes go in one at a time, the most basic first, and the next fix does not start until the current one is solved: the row it aimed at has reached its level and no row is worse. A fix removes the cause the grader found; a change that only hides it is not a fix. When a fix misses, find out why and go deeper or change the approach, without asking the owner whether to go on. Fixes stacked on an unsolved one hide which of them failed, and a run that hands each miss back to the owner makes them do its work.
 
 ## Where the run stops
 
 Every stop in one place, so it is still in view when a long chat has been shortened. Each one is set out in its step.
 
-- Wait for the owner after every round of step 2, after the themes in step 3, and after "Start fixing?" in step 6.
+- Wait for the owner after every round of step 2, after the themes in step 3, after "Start fixing?" in step 6, and before each further batch in step 7.
 - Step 2 ends only when every part of the project is ticked, a round passes with no correction, and no question is open.
 - A research note is ready only after a second helper has checked its links.
 - Nothing is graded until the rubric is saved.
 - If the owner disagrees with the graders on two of the three spot-check rows in step 6, stop and ask before any fixing.
-- A batch passes only when its theme is at or above the pass mark and no row is worse. The script's PASSED line is the verdict.
-- After an attempt that did not pass: stay on that batch, message the owner with the count of failed attempts, and wait.
-- Before the next batch opens: every row not yet re-graded is graded once, and the owner says yes.
+- No grader sees a fix before the shortcut checker has answered "removes the cause".
+- A fix is solved only when its row has reached its level and no row is worse. The next fix waits for that.
+- After a fix that missed: do not wait for the owner. Write why it missed, go deeper or change the approach, and have the attempts reviewed after every third miss on a row.
+- A batch passes only when its theme is at or above the pass mark after every row of the rubric has been graded again, and no row is worse. The script's PASSED line is the verdict.
+- In step 7, stop for the owner only for: a fact or decision only they have; a fix outside the theme's parts; a fix the shortcut checker sent back twice running, or a shortcut the review found; a row that cannot reach its level without changing a goal; their own limit on attempts.
+- Before the next batch opens: the owner says yes.
 - Only the owner stops early, skips ahead or changes the pass mark, after you have said what that leaves unfinished and they have confirmed (rule 9).
 - Before each step, start this skill again with the Skill tool, so that the guard is on (see "The guard").
 - If the chat has been shortened, or you are not sure which step you are in, read this file again, and then the current step in [steps.md](steps.md), before going on.
@@ -57,8 +61,11 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - **Grade:** the result for a theme or for the whole project: a percentage and a letter.
 - **Fix:** a change to the project.
 - **Re-grade:** grading rows again after an attempt.
-- **Batch:** all the fixes for one theme, made together.
-- **Attempt:** one try at a batch: fixing it, then re-grading it. A batch can take several.
+- **Batch:** all the fixes for one theme, made one at a time.
+- **Attempt:** one try at one fix: making it, having it checked, then re-grading its rows. A fix that misses takes another.
+- **Cause:** why a row fell short, written down before its fix is made.
+- **Solved:** said of a fix whose row has reached its level, with no row worse.
+- **Shortcut checker:** a helper that says whether a fix removes its cause or only hides it.
 - **Pass mark:** the percentage a theme must reach for its batch to pass. The owner sets it.
 
 ## Files beside this one
@@ -92,7 +99,7 @@ What it does not cover, so the written rule still matters: changes made through 
 ## What it relies on
 
 - **Two other skills.** Step 2 follows the `grilling` skill and step 4 follows the `research` skill. Use the installed skill whenever it is installed. If one is not installed, use its copy in [backups.md](backups.md) and tell the owner what that file says to tell them. Never install, update or change another skill.
-- **Helpers.** Research, link checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
+- **Helpers.** Research, link checks, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
 - **Web search and a web page reader**, for research and link checks. Without them, ask the owner for sources to read, and label every claim you could not check UNCONFIRMED.
 - **Node.js**, for `totals.js`. Without it, work the totals out by hand from the rules in step 5 and say so in the report.
 
@@ -110,7 +117,7 @@ Copy this list into your reply and tick each step as it finishes. "Wait" means s
 - [ ] 4. Research each theme
 - [ ] 5. Save the rubric, then have it graded
 - [ ] 6. Report, then ask to start fixing (wait)
-- [ ] 7. Fix one batch until it reaches the pass mark, then the next (wait before each batch and after each attempt that did not pass)
+- [ ] 7. Fix one batch until it reaches the pass mark, then the next (wait before each batch; do not wait after a fix that missed)
 - [ ] 8. Write the run record
 
 What each step is for:
@@ -121,7 +128,7 @@ What each step is for:
 4. **Research each theme.** One helper per theme, then a second helper checks every link.
 5. **Save the rubric, then have it graded.** Graders grade every row twice; you never grade.
 6. **Report, then ask to start fixing.** The grade beside the pass mark, the fix list, the owner's spot-check, and "Start fixing?".
-7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, at most five fixes in an attempt; stay on it until it passes.
+7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, one fix at a time, the most basic first; keep going, without asking, until it passes.
 8. **Write the run record.** Remove the run from the guard, save the record, run the research test set if the skill changed.
 
 **The full instructions for each step are in [steps.md](steps.md).** Read a step's section there just before you start that step, every time, including after a long chat has been shortened. This file tells you what must always hold; that one tells you how to do each step.
