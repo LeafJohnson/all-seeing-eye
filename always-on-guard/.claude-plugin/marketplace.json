@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "all-seeing-eye-guard",
-      "description": "Keeps the All Seeing Eye guard on in every chat, and gives every chat the bandaid checks: a standing rule, a scan after every edit, an independent review at the end of a turn with edits, and an owner-only switch.",
+      "description": "Keeps the All Seeing Eye guard on in every chat; gives every chat the bandaid checks (a standing rule, a scan after every edit, an independent review at the end of a turn with edits); keeps a topic tracker for each topic of a project, so you can ask \"where are we at\"; beeps when a chat you started finishes or needs you; each with an owner-only switch.",
       "source": "./"
     }
   ]

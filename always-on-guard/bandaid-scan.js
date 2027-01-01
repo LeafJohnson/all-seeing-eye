@@ -72,6 +72,7 @@ function handle(input) {
     delete before[file];
     note.write(input, 'before', before);
   }
+  if (/[\\/]Topic Trackers[\\/]/i.test(file)) return null; // a topic tracker records work; it is not a fix to review
   const signs = scan(input, beforeOfWrite);
   if (!isOff('review')) record(input, beforeOfWrite, signs);
   if (!signs.strong.length) return null;
@@ -102,9 +103,10 @@ function selftest() {
   assert.strictEqual(handle(edit('a', '// hack', 'c.js')), null, 'a weak sign says nothing to the chat either');
   const out = handle(edit('run();', 'try { run(); } catch (e) {}', 'd.js'));
   assert.ok(out && /caught and ignored/.test(out.hookSpecificOutput.additionalContext) && out.systemMessage, 'a strong sign is told to the chat and shown to the person');
+  handle(edit('x', 'y', 'Vault/Topic Trackers/Area/Topic.md'));
   handle(edit('x', 'y', 'notes.md'));
   const n = note.read({ transcript_path: t }, 'edits', null);
-  assert.deepStrictEqual(n.edits.map(e => e.file), ['a.js', 'c.js', 'd.js', 'notes.md'], 'every edit, notes included, is written down for the reviewer');
+  assert.deepStrictEqual(n.edits.map(e => e.file), ['a.js', 'c.js', 'd.js', 'notes.md'], 'every edit, notes included, is written down for the reviewer, but not a topic tracker');
   assert.deepStrictEqual(n.edits[1].signs, ['a word that may admit a patch'], 'with the weak signs for the reviewer to judge');
   note.write({ transcript_path: t }, 'before', { 'e.js': 'old();' });
   handle({ tool_name: 'Write', transcript_path: t, tool_input: { file_path: 'e.js', content: 'new();' } });

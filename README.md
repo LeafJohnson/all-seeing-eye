@@ -10,7 +10,7 @@ Write "all seeing" in a chat inside your project. It then:
 4. researches what "good" means for each theme, from primary sources: the principles, how each can be measured, and which ones the others rest on;
 5. has measuring tools built for anything that cannot be seen by looking, then has fresh graders grade every theme, with evidence;
 6. shows you the grade and asks before it changes anything;
-7. fixes one thing at a time, starting with the fixes the rest depend on, has each fix checked for shortcuts and graded again, and keeps going by itself until the theme reaches your pass mark;
+7. fixes one thing at a time, starting with the fixes the rest depend on, has each fix checked for bandaids and graded again, and keeps going by itself until the theme reaches your pass mark;
 8. writes a record of the run.
 
 Nothing in your project changes before you have seen the grade and said yes, and a small guard script enforces that. The one exception is measuring tools: the skill may add them to the project in a folder of their own, `All Seeing Eye tools`, where they only watch. It tells you what it added and how to remove it.
@@ -36,7 +36,7 @@ Open a new chat in the project you want graded and write `all seeing`.
 
 ## Keeping the guard on in every chat (optional)
 
-Claude Code switches a skill's guard off when a chat is closed and reopened. The small plugin in `always-on-guard` keeps it on. Its own README has the two install commands.
+Claude Code switches a skill's guard off when a chat is closed and reopened. The small plugin in `always-on-guard` keeps it on. It also gives every chat two things of its own, each with a switch only you can use: the bandaid checks (fix the source of a fault, never hide it) and the topic trackers (ask any chat "where are we at" on a topic). Its own README has the two install commands and the details.
 
 ## What it costs
 

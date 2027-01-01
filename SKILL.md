@@ -36,14 +36,14 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - Step 2 ends only when every part of the project is ticked, a round passes with no correction, and no question is open.
 - A research note is ready only after a second helper has checked its links.
 - A measuring tool counts only after it has been checked: against the owner's own three looks, or on one case known to be good and one known to be bad.
-- The rubric is saved only after the practice round has tried its wording, in at most two tries.
+- The rubric is saved only after the wording trial has tried its wording, in at most two tries.
 - Nothing is graded until the rubric is saved.
 - If the owner disagrees with the graders on two of the three spot-check rows in step 6, stop and ask before any fixing.
-- No grader sees a fix before the shortcut checker has answered "removes the cause".
+- No grader sees a fix before the fix checker has answered "removes the cause".
 - A fix is solved only when its row has reached its level and no row is worse. The next fix waits for that.
 - After a fix that missed: do not wait for the owner. Write why it missed, go deeper or change the approach, and have the attempts reviewed after every third miss on a row.
 - A batch passes only when its theme is at or above the pass mark after every row of the rubric has been graded again, and no row is worse. The script's PASSED line is the verdict.
-- In step 7, stop for the owner only for: a fact or decision only they have; a fix outside the theme's parts; a fix the shortcut checker sent back twice running, or a shortcut the review found; a row that cannot reach its level without changing a goal; a check or measuring tool the review found no longer shows its quality; their own limit on attempts.
+- In step 7, stop for the owner only for: a fact or decision only they have; a fix outside the theme's parts; a fix the fix checker sent back twice running, or a bandaid the review found; a row that cannot reach its level without changing a goal; a check or measuring tool the review found no longer shows its quality, or whose readings differ on the same unchanged project; their own limit on attempts.
 - Before the next batch opens: the owner says yes.
 - Only the owner stops early, skips ahead or changes the pass mark, after you have said what that leaves unfinished and they have confirmed (rule 9).
 - Before each step, start this skill again with the Skill tool, so that the guard is on (see "The guard").
@@ -60,9 +60,9 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - **Principle:** a statement of what good looks like in a theme, taken from the research.
 - **Fundamental principle:** a principle the others in its theme rest on: when it fails, nothing else in the theme makes up for it. The research says which these are; most principles are not.
 - **Rubric:** the saved list of rows a project is graded against.
-- **Measuring tool:** something built to make a quality visible that a grader could not see by looking, such as a script that records and counts.
+- **Measuring tool:** something built to make a quality visible that a grader could not see by looking, such as a script that records and counts. It is there to find out why a problem happens, as well as to grade it: a record of when and how a fault shows is where the search for its cause starts.
 - **Row:** one line of the rubric: one quality, with four levels.
-- **Check:** looking at something to see whether it holds. A row's check says what to look at, run or try to judge that row; a link check looks at a research note's links, and a shortcut check looks at a fix.
+- **Check:** looking at something to see whether it holds. A row's check says what to look at, run or try to judge that row; a link check looks at a research note's links, and a fix check looks at a fix.
 - **Level:** where a project stands on one row, from 1 to 4.
 - **Grade:** the result for a theme or for the whole project: a percentage and a letter.
 - **Fix:** a change to the project.
@@ -71,7 +71,7 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - **Attempt:** one try at one fix: making it, having it checked, then re-grading its rows. A fix that misses takes another.
 - **Cause:** why a row fell short, written down before its fix is made. An **underlying cause** is a cause behind the written one, one level deeper.
 - **Solved:** said of a fix whose row has reached its level, with no row worse.
-- **Shortcut checker:** a helper that says whether a fix removes its cause or only hides it.
+- **Fix checker:** a helper that says whether a fix removes its cause or is a bandaid.
 - **Bandaid:** a change that hides a fault without removing its cause. A grader lists the signs of one it comes across (see the grader brief); the list never changes a level.
 - **Pass mark:** the percentage a theme must reach for its batch to pass. The owner sets it.
 
@@ -106,8 +106,8 @@ What it does not cover, so the written rule still matters: changes made through 
 
 ## What it relies on
 
-- **Two other skills.** Step 2 follows the `grilling` skill and step 4 follows the `research` skill. Use the installed skill whenever it is installed. If one is not installed, use its copy in [backups.md](backups.md) and tell the owner what that file says to tell them. Never install, update or change another skill.
-- **Helpers.** Research, link checks, cause-finding, measuring tools, the practice round, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
+- **Two other skills.** Step 2 follows the `grilling` skill and step 4 follows the `research` skill. Use the installed skill whenever it is installed. If one is not installed, use its copy in [backups.md](backups.md) and tell the owner what that file says to tell them. Never install, update or change another skill: it belongs to the owner, and a change to it would change every other chat that uses it.
+- **Helpers.** Research, link checks, cause-finding, measuring tools, the wording trial, fix checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
 - **Web search and a web page reader**, for research and link checks. Without them, ask the owner for sources to read, and label every claim you could not check UNCONFIRMED.
 - **Node.js**, for `totals.js`. Without it, work the totals out by hand from the rules in step 5 and say so in the report.
 
@@ -134,7 +134,7 @@ What each step is for:
 2. **Confirm your understanding.** Goals first, in two messages, then statements about the project as it is today, then the owner's requests. Save the summary.
 3. **Agree the themes.** Three to six themes, each with a research question; how the research will be done; and the pass mark, set before anything is graded.
 4. **Research each theme.** One helper per theme, then a second helper checks every link.
-5. **Save the rubric, then have it graded.** Checks written from the research, measuring tools for what cannot be seen, a practice round on the wording, then the rubric is saved and graders grade every row twice; you never grade.
+5. **Save the rubric, then have it graded.** Checks written from the research, measuring tools for what cannot be seen, a wording trial on the wording, then the rubric is saved and graders grade every row twice; you never grade.
 6. **Report, then ask to start fixing.** The grade beside the pass mark, the fix list, the owner's spot-check, and "Start fixing?".
 7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, one fix at a time, in the order the four tests give; keep going, without asking, until it passes.
 8. **Write the run record.** Remove the run from the guard, save the record, run the research test set if the skill changed.

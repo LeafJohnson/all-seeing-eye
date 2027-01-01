@@ -1,22 +1,25 @@
 #!/usr/bin/env node
-// The on/off switch for the bandaid checks: the standing rule, the edit scan and the independent review.
-// The owner flips it by typing "/all-seeing-eye-guard:bandaid enable|disable|status [review]" in a chat; turn-start.js
-// catches that line before any chat sees it. protect.js refuses a chat's own attempts to change it.
+// The on/off switches for the bandaid checks (the standing rule, the edit scan and the independent review) and for
+// the topic trackers. The owner flips them by typing "/all-seeing-eye-guard:bandaid enable|disable|status [review]" or
+// "/all-seeing-eye-guard:topics enable|disable|status" in a chat; turn-start.js catches that line before any chat sees
+// it. protect.js refuses a chat's own attempts to change them.
 // A switch is a small file in the owner's .claude folder:
 //   all-seeing-eye-bandaid-off          all three checks are off
 //   all-seeing-eye-bandaid-review-off   only the independent review is off (it is the part that costs usage)
+//   all-seeing-eye-topics-off           the topic trackers are off (they are apart from the bandaid checks)
 // Switching the review also adds or removes the reviewer in hooks/hooks.json, so that when it is off it costs
 // nothing at all from the next new chat; until then the reviewer finds nothing to review and stops at once.
-//   node bandaid-switch.js enable|disable|status [review]      (the owner, in a terminal)
+//   node bandaid-switch.js enable|disable|status [review|topics]      (the owner, in a terminal)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
 const flagDir = () => process.env.ALL_SEEING_EYE_BANDAID_DIR || path.join(os.homedir(), '.claude');
-const FLAG = { all: 'all-seeing-eye-bandaid-off', review: 'all-seeing-eye-bandaid-review-off' };
+const FLAG = { all: 'all-seeing-eye-bandaid-off', review: 'all-seeing-eye-bandaid-review-off', topics: 'all-seeing-eye-topics-off', beep: 'all-seeing-eye-beep-off' };
 
-// kind 'all': are the checks off? kind 'review': is the independent review off (by either switch)?
-const isOff = (kind, d = flagDir()) =>
+// kind 'all': are the bandaid checks off? 'review': is the independent review off (by either switch)?
+// 'topics' or 'beep': is that feature off?
+const isOff = (kind, d = flagDir()) => (kind === 'topics' || kind === 'beep') ? fs.existsSync(path.join(d, FLAG[kind])) :
   fs.existsSync(path.join(d, FLAG.all)) || (kind === 'review' && fs.existsSync(path.join(d, FLAG.review)));
 
 // Puts the reviewer into hooks.json when the review is on and takes it out when it is off. Returns true if it changed.
@@ -41,7 +44,15 @@ function describe(d = flagDir()) {
 
 function change(cmd, part, d = flagDir(), pluginDir = __dirname) {
   const f = k => path.join(d, FLAG[k]);
-  if (part && part !== 'review') return { ok: false, text: `Unknown part "${part}". Say "review", or nothing for all the checks.` };
+  if (part === 'topics' || part === 'beep') {
+    if (cmd === 'disable') { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(f(part), new Date().toISOString() + '\n'); }
+    else if (cmd === 'enable') fs.rmSync(f(part), { force: true });
+    else if (cmd !== 'status') return { ok: false, text: 'Say enable, disable or status.' };
+    if (part === 'beep') return { ok: true, text: `Beeps are ${isOff('beep', d) ? 'OFF' : 'ON'}.` + (cmd === 'status' ? '' : ' This takes effect at once.') };
+    return { ok: true, text: `Topic trackers are ${isOff('topics', d) ? 'OFF' : 'ON'}.` +
+      (cmd === 'status' ? '' : ' The reminders change at once; a chat that is already open keeps the standing rule it was given until your next new chat.') };
+  }
+  if (part && part !== 'review') return { ok: false, text: `Unknown part "${part}". Say "review" or "topics", or nothing for all the bandaid checks.` };
   if (cmd === 'disable') { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(f(part || 'all'), new Date().toISOString() + '\n'); }
   else if (cmd === 'enable') {
     if (part === 'review') fs.rmSync(f('review'), { force: true });
@@ -79,6 +90,20 @@ function selftest() {
   assert.strictEqual(stopOf().filter(e => e.hooks.some(h => h.type === 'agent')).length, 1, 'the reviewer is never added twice');
   assert.ok(/review is ON/.test(change('status', '', d, p).text), 'status says what is on and off');
   assert.ok(!change('switch', '', d, p).ok && !change('disable', 'rule', d, p).ok, 'a word it does not know is refused');
+  assert.ok(!isOff('topics', d), 'the topic trackers are on when no switch file exists');
+  change('disable', 'topics', d, p);
+  assert.ok(isOff('topics', d) && !isOff('all', d) && !isOff('review', d), '"disable topics" turns off only the topic trackers');
+  assert.ok(/Topic trackers are OFF/.test(change('status', 'topics', d, p).text), 'and status says so');
+  change('disable', '', d, p);
+  change('enable', 'topics', d, p);
+  assert.ok(!isOff('topics', d) && isOff('all', d), '"enable topics" turns them back on and leaves the bandaid switch alone');
+  change('enable', '', d, p);
+  assert.ok(!change('switch', 'topics', d, p).ok, 'a word it does not know is refused for the topics too');
+  change('disable', 'beep', d, p);
+  assert.ok(isOff('beep', d) && !isOff('topics', d) && !isOff('all', d), '"disable beep" turns off only the beeps');
+  assert.ok(/Beeps are OFF/.test(change('status', 'beep', d, p).text), 'and status says so');
+  change('enable', 'beep', d, p);
+  assert.ok(!isOff('beep', d), '"enable beep" turns them back on');
   fs.rmSync(d, { recursive: true, force: true }); fs.rmSync(p, { recursive: true, force: true });
   console.log('selftest passed');
 }

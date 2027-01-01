@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs before a chat uses a tool (PreToolUse). Two jobs:
-// 1. Refuses a chat's own attempt to switch the bandaid checks off or take them away: writing the switch files,
+// 1. Refuses a chat's own attempt to switch the bandaid checks or the topic trackers, or take them away: writing the switch files,
 //    running the switch with enable or disable, changing the plugin's hooks, turning every hook off in a settings
 //    file, or removing the plugin. Only the owner switches them, by typing the switch command themselves.
 //    It reads the command and file path as written, so it stops an honest mistake or a casual switch-off; a chat
@@ -19,8 +19,8 @@ function refusal(input) {
   const tool = input && input.tool_name, ti = (input && input.tool_input) || {};
   if (tool === 'Bash' || tool === 'PowerShell') {
     const c = String(ti.command || '');
-    if (/all-seeing-eye-bandaid/i.test(c)) return 'it touches the bandaid switch files';
-    if (/bandaid-switch/i.test(c) && /\b(enable|disable)\b/i.test(c)) return 'it changes the bandaid switch';
+    if (/all-seeing-eye-(bandaid|topics|beep)/i.test(c)) return 'it touches the switch files';
+    if (/bandaid-switch/i.test(c) && /\b(enable|disable)\b/i.test(c)) return 'it changes a switch';
     if (/disableAllHooks/i.test(c)) return 'it would turn off every hook';
     if (/\bplugins?\s+(uninstall|disable|remove)\b/i.test(c) && /all-seeing-eye/i.test(c)) return 'it would remove or turn off the All Seeing Eye plugin';
     if (/always-on-guard[\\/]+(hooks[\\/]+hooks\.json|reviewer-hook\.json)/i.test(c) && EDITING.test(c)) return "it would change the plugin's hooks";
@@ -29,7 +29,7 @@ function refusal(input) {
   if (['Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(tool)) {
     const f = String(ti.file_path || ti.notebook_path || '').replace(/\\/g, '/');
     const name = f.split('/').pop();
-    if (/^all-seeing-eye-bandaid/i.test(name)) return 'it writes a bandaid switch file';
+    if (/^all-seeing-eye-(bandaid|topics|beep)/i.test(name)) return 'it writes a switch file';
     if (/always-on-guard\/(hooks\/hooks\.json|reviewer-hook\.json)$/i.test(f)) return "it would change the plugin's hooks";
     const added = [ti.content, ti.new_string, ...(Array.isArray(ti.edits) ? ti.edits.map(e => e && e.new_string) : [])].join('\n');
     if (/^settings(\.local)?\.json$/i.test(name) && /disableAllHooks/.test(added)) return 'it would turn off every hook';
@@ -48,8 +48,8 @@ function keepBefore(input) {
   note.write(input, 'before', before);
 }
 
-const message = why => `All Seeing Eye: this was refused because ${why}. Only the owner switches the bandaid checks, ` +
-  'by typing "/all-seeing-eye-guard:bandaid disable", "enable" or "status" themselves. Tell the owner what you wanted to change and why, and let them decide.';
+const message = why => `All Seeing Eye: this was refused because ${why}. Only the owner switches the bandaid checks, the topic trackers and the beeps, ` +
+  'by typing "/all-seeing-eye-guard:bandaid disable", "enable" or "status" (or the same with "topics" or "beep") themselves. Tell the owner what you wanted to change and why, and let them decide.';
 
 function selftest() {
   const assert = require('assert');
@@ -57,6 +57,9 @@ function selftest() {
   const ps = c => ({ tool_name: 'PowerShell', tool_input: { command: c } });
   assert.ok(refusal(bash('touch ~/.claude/all-seeing-eye-bandaid-off')), 'writing a switch file from a shell is refused');
   assert.ok(refusal(ps('New-Item "$HOME\\.claude\\all-seeing-eye-bandaid-review-off"')), 'and from PowerShell');
+  assert.ok(refusal(bash('touch ~/.claude/all-seeing-eye-topics-off')), 'and so is writing the topics switch file');
+  assert.ok(refusal(bash('touch ~/.claude/all-seeing-eye-beep-off')), 'and the beep switch file');
+  assert.ok(refusal(bash('node ~/.claude/skills/all-seeing-eye/always-on-guard/bandaid-switch.js disable topics')), 'and switching the topic trackers off');
   assert.ok(refusal(bash('node ~/.claude/skills/all-seeing-eye/always-on-guard/bandaid-switch.js disable')), 'running the switch with disable is refused');
   assert.strictEqual(refusal(bash('node ~/.claude/skills/all-seeing-eye/always-on-guard/bandaid-switch.js status')), null, 'asking for the status is allowed');
   assert.ok(refusal(bash('claude plugin uninstall all-seeing-eye-guard@all-seeing-eye-guard')), 'removing the plugin is refused');

@@ -1,9 +1,9 @@
 {
   "name": "all-seeing-eye-guard",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "license": "MIT",
   "author": {
     "name": "Leaf Johnson"
   },
-  "description": "Keeps the All Seeing Eye guard on in every chat, including a chat that was closed and reopened; with no run registered the guard does nothing. It also gives every chat the bandaid checks: a standing rule to find out why something fails and fix the source, never the symptom; a scan after every edit; an independent review that Claude Code runs at the end of a turn with edits; and a switch only the owner can use, /all-seeing-eye-guard:bandaid."
+  "description": "Keeps the All Seeing Eye guard on in every chat, including a chat that was closed and reopened; with no run registered the guard does nothing. It also gives every chat the bandaid checks: a standing rule to find out why something fails and fix the source, never the symptom; a scan after every edit; an independent review that Claude Code runs at the end of a turn with edits; and a switch only the owner can use, /all-seeing-eye-guard:bandaid. And it keeps a topic tracker for each topic of a project, so the owner can ask \"where are we at\"; its switch is /all-seeing-eye-guard:topics. And it beeps when a chat you started finishes its turn or needs you; its switch is /all-seeing-eye-guard:beep."
 }

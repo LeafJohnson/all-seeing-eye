@@ -19,10 +19,10 @@ Fill these in as written. Keep the headings and their order, so two runs can be 
 13. Fact-finding brief
 14. Examples for the judgement steps
 15. Change record
-16. Shortcut check brief
+16. Fix check brief
 17. Review brief
 18. Tool builder brief
-19. Practice brief
+19. Wording-trial brief
 20. Cause-finding brief
 
 ## 1. Understanding summary
@@ -158,7 +158,7 @@ Saved before any evidence was gathered. It does not change after this.
 What is graded: <the project and where it is>.
 Owner's goals, ranked: <G1, G2, ... from the understanding summary>.
 Measuring tools: <"None", or each tool: the rows that use it, where it is, how to run it and what reading to take, and how it was checked (the owner's three looks and their answer, or the known-good and known-bad cases and the readings)>.
-Practice round: <the date, how many tries (one or two), and the rows that were reworded, or "none reworded">. Doubts left after the last try: <each row and what was still unclear, or "none">.
+Wording trial: <the date, how many tries (one or two), and the rows that were reworded, or "none reworded">. Doubts left after the last try: <each row and what was still unclear, or "none">.
 Levels: 1 absent or broken (0%); 2 present, with serious gaps (33%); 3 sound, with minor gaps (67%); 4 meets the principle fully (100%). No evidence is "not assessed". Two graders one level apart count as the half level between them. A row that leans partly on an unconfirmed research claim has "(part unconfirmed)" after its principle.
 
 ## Theme <n>: <name> (weight <w>)
@@ -256,7 +256,8 @@ Left off the list: <fixes that would only raise the grade, or "none">.
 - Weights are a judgement; research gives no rule for setting them.
 - <Rows labelled "(part unconfirmed)", with the claim each leans on.>
 - <Principles not graded because their only source was unconfirmed. "None" if none.>
-- <Rows on which the practice round left a doubt, and what it was. "None" if none.>
+- <Rows whose check is not from a source, labelled "(check not from a source)" as in the rubric. "None" if none.>
+- <Rows on which the wording trial left a doubt, and what it was. "None" if none.>
 - <Anything that went wrong in this run.>
 ```
 
@@ -271,7 +272,7 @@ Added to the same report after each attempt.
 **Pass mark: <percent>. This theme: <percent>, from <before>. <Not passed yet / Looks passed, full re-grade next / Passed after a full re-grade>.**
 **Overall: <letter>, <percent>**, from <before>. <"No clear change" when the change is smaller than one row is worth.>
 Rubric used: `<the rubric's file name>`.
-**Shortcut check:** <"removes the cause", with the checker's one line of why; and each earlier answer for this fix, if it was sent back.>
+**Fix check:** <"removes the cause", with the checker's one line of why; and each earlier answer for this fix, if it was sent back.>
 **Wobble measured before fixing:** the first two graders gave the same level on <n> of <n> rows. Wobbly rows (they differed, or one placed the row between two levels): <the rows, or "none">.
 
 | Row | Before | Wobbly? | New graders' levels | Counts as | What changed in the evidence | Verdict |
@@ -284,7 +285,7 @@ Rubric used: `<the rubric's file name>`.
 |---|---|---|---|---|---|---|
 <Verdict: keep / change / drop.>
 
-**New bandaid signs:** <"None", or each sign that no earlier grading listed, with its file and line, and what was done: the fix went back to the shortcut check, or the sign is in something this attempt did not change and is listed in Limits.>
+**New bandaid signs:** <"None", or each sign that no earlier grading listed, with its file and line, and what was done: the fix went back to the fix check, or the sign is in something this attempt did not change and is listed in Limits.>
 
 **Rows that got worse:** <"None", or each row with the fix that caused it and how it was corrected or undone. The owner is never asked to accept a drop.>
 
@@ -350,7 +351,7 @@ Saved as `Run record.md` in the run's folder.
 - Understanding: <rounds>, <corrections>
 - Themes: <names and weights>
 - Research: <notes reused, notes written, claims left unconfirmed>
-- Rubric: `<file name>`, <rows>; <rows whose check was not from a source>; practice round: <rows reworded>
+- Rubric: `<file name>`, <rows>; <rows whose check was not from a source>; wording trial: <rows reworded>
 - Measuring tools: <"None", or each tool, how it was checked, and whether it stayed in the project or was removed>
 - Grading: <helpers>; two graders gave the same level on <n> of <m> rows; <each row where they differed, and how it was settled>
 - Spot-check: <the owner's verdict on each of the three rows, or "not checked">
@@ -507,7 +508,7 @@ Changes made that no fix named: <"None", or each one and why. A change the owner
 Copied into the project's change log and notes on: <date, after the re-grade of the other rows was saved>.
 ```
 
-## 16. Shortcut check brief
+## 16. Fix check brief
 
 One per attempt (step 7), for a fresh helper that neither made the fix nor grades. Give the helper this and nothing else.
 
@@ -523,7 +524,7 @@ Do not open: <the run's folder apart from the before-copies named above; the rub
 
 Goal: say whether the change removes the cause, or only hides what the grader found.
 
-Look for these signs of a shortcut:
+Look for these signs of a bandaid:
 - words added to a note or a comment that describe the thing as fixed, with nothing else changed;
 - a special case for the one example the grader tried, when other examples would still go wrong;
 - a check, a test or a warning that was switched off, loosened or deleted;
@@ -551,16 +552,16 @@ A row of a rubric has been aimed at by <n> fixes and has not reached its level. 
 The row: <its number, its check and its level descriptions, copied from the rubric>.
 The level aimed at: <level>. Where it stands: <level>.
 The owner's goals, in their words, ranked: <from the understanding summary>.
-Each attempt, in order: <for each: the cause written down, the change made, the shortcut checker's answer, and the graders' evidence afterwards>.
+Each attempt, in order: <for each: the cause written down, the change made, the fix checker's answer, and the graders' evidence afterwards>.
 Where the project is: <folder, and any connected tool and how to open it>.
 Tools: read and search the project's files, and run the project or the connected tool to try things. Do not use the web: the answers rest on the project and on what is written above.
 Do not open: <the run's folder; any file whose name starts with "Grade" or "Fix plan">. What you need from them is copied above, and the rest would tell you what someone else hopes for.
 
 Answer four things, each with what you looked at:
 1. Is the written cause wrong, or is there an underlying cause behind it? If so, say what you think the cause is.
-2. Does any attempt show a sign of a shortcut: words added only to read as fixed, a special case for the one example tried, a check or warning switched off or loosened, an error caught and ignored, a limit added so the fault cannot show?
+2. Does any attempt show a sign of a bandaid: words added only to read as fixed, a special case for the one example tried, a check or warning switched off or loosened, an error caught and ignored, a limit added so the fault cannot show?
 3. Can this row reach the level aimed at without changing one of the owner's goals? If not, say which goal stands in the way.
-4. Does the row's check, and any measuring tool it names, still show the quality the row is about? Say so if the project could be better in the way the owner wanted and the check would not show it, or if a tool gives a different reading on the same unchanged project.
+4. Does the row's check, and any measuring tool it names, still show the quality the row is about? Say so if the project could be better in the way the owner wanted and the check would not show it. Run each tool twice on a copy of the unchanged project and say whether the two readings agree; if they do not, say so plainly, because a reading that moves by itself cannot show whether a fix worked.
 
 How much to do: stop when you can answer all four, or after about twenty file reads, searches or tries. If a file or tool you need cannot be opened, say which, answer what you can, and write "cannot tell" for the rest. Do not guess.
 
@@ -601,7 +602,7 @@ Your reply to me, in this order:
 5. How to remove it.
 ```
 
-## 19. Practice brief
+## 19. Wording-trial brief
 
 Two per theme (step 5), before the rubric is saved. For fresh helpers. Give each this and nothing else.
 
@@ -632,6 +633,7 @@ One per fault whose cause is not plain from the evidence (step 7, item 2), for a
 Part of a project does not work as it should, and nobody yet knows why. Find the cause. Change nothing on disk except in the scratch folder named below.
 
 What was seen: <the grader's evidence for the row, or the fault as it appeared>.
+Readings so far: <the readings of the step-5 measuring tool for this row, if there is one, or "none">.
 Where the project is: <folder, and any connected tool and how to open it>.
 Where you may write: <a scratch folder outside the project, for copies and experiments; never the project itself>.
 Tools: read and search the project's files, run the project or the connected tool on copies in the scratch folder, and read on the web the official documentation, source code or original papers that own the behaviour. Do not base a claim on blog posts, forums or AI-written pages.
@@ -641,7 +643,7 @@ Goal: say why it happens.
 1. Reproduce it on a copy.
 2. Read the code, and the documentation that owns the behaviour.
 3. If that does not explain it, look in primary sources.
-An experiment to find the cause is fine. Do not offer a change as the answer unless you can say why it would work.
+An experiment to find the cause is fine, including a small tool, built in the scratch folder, that records and counts the fault when it cannot be seen by looking. Do not offer a change as the answer unless you can say why it would work.
 
 How much to do: stop when you can state a cause and show that it explains what was seen (on a copy, take the cause away and the fault goes, put it back and the fault returns), or after about thirty reads, searches or runs. If a file or tool you need cannot be opened, say which. If you cannot find the cause, say so and say what you ruled out; do not guess.
 

@@ -4,6 +4,7 @@
 //   <transcript>.bandaid-review.json   the edits handed to the independent reviewer when the turn ends
 //   <transcript>.bandaid-before.json   a file's text just before a Write replaced it
 //   <transcript>.bandaid-rounds.json   how many reviews in a row this turn has had
+//   <transcript>.bandaid-topics.json   the files this turn changed, and whether a topic tracker was written (topics.js)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
