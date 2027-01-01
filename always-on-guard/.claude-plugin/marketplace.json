@@ -1,11 +1,13 @@
 {
   "name": "all-seeing-eye-guard",
   "description": "The always-on guard for the All Seeing Eye skill.",
-  "owner": { "name": "Leaf Johnson" },
+  "owner": {
+    "name": "Leaf Johnson"
+  },
   "plugins": [
     {
       "name": "all-seeing-eye-guard",
-      "description": "Keeps the All Seeing Eye guard on in every chat.",
+      "description": "Keeps the All Seeing Eye guard on in every chat, and gives every chat the bandaid checks: a standing rule, a scan after every edit, an independent review at the end of a turn with edits, and an owner-only switch.",
       "source": "./"
     }
   ]

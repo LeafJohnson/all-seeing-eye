@@ -26,7 +26,7 @@ Raise the current project to the most polished result possible in each of its th
 7. Never act on a guess across a gap or a conflict. Ask the owner, and go ahead on a guess only when they say so. A wrong guess that is built on costs more than a question.
 8. The owner may not be a programmer. Everything they read is in plain words, and a technical term is explained the first time it appears. They can only decide about what they can read.
 9. While a batch is below the owner's pass mark, the next batch does not open and the run does not end. Keep fixing without asking whether to go on, and stop for the owner only in the cases step 7 lists. Only the owner can stop, skip ahead or change the pass mark, and only after you have said back what that leaves unfinished and they have confirmed. The pass mark is the owner's, so moving on below it would call unfinished work done.
-10. Fixes go in one at a time, the most basic first, and the next fix does not start until the current one is solved: the row it aimed at has reached its level and no row is worse. A fix removes the cause the grader found; a change that only hides it is not a fix. When a fix misses, find out why and go deeper or change the approach, without asking the owner whether to go on. Fixes stacked on an unsolved one hide which of them failed, and a run that hands each miss back to the owner makes them do its work.
+10. Fixes go in one at a time, in the order the four tests in step 7 give, and the next fix does not start until the current one is solved: the row it aimed at has reached its level and no row is worse. A fix removes the cause the grader found; a change that only hides it is not a fix. When a fix misses, find out why and go deeper or change the approach, without asking the owner whether to go on. Fixes stacked on an unsolved one hide which of them failed, and a run that hands each miss back to the owner makes them do its work.
 
 ## Where the run stops
 
@@ -62,16 +62,17 @@ Every stop in one place, so it is still in view when a long chat has been shorte
 - **Rubric:** the saved list of rows a project is graded against.
 - **Measuring tool:** something built to make a quality visible that a grader could not see by looking, such as a script that records and counts.
 - **Row:** one line of the rubric: one quality, with four levels.
-- **Check:** the part of a row that says what to look at, run or try in order to judge it.
+- **Check:** looking at something to see whether it holds. A row's check says what to look at, run or try to judge that row; a link check looks at a research note's links, and a shortcut check looks at a fix.
 - **Level:** where a project stands on one row, from 1 to 4.
 - **Grade:** the result for a theme or for the whole project: a percentage and a letter.
 - **Fix:** a change to the project.
 - **Re-grade:** grading rows again after an attempt.
 - **Batch:** all the fixes for one theme, made one at a time.
 - **Attempt:** one try at one fix: making it, having it checked, then re-grading its rows. A fix that misses takes another.
-- **Cause:** why a row fell short, written down before its fix is made.
+- **Cause:** why a row fell short, written down before its fix is made. An **underlying cause** is a cause behind the written one, one level deeper.
 - **Solved:** said of a fix whose row has reached its level, with no row worse.
 - **Shortcut checker:** a helper that says whether a fix removes its cause or only hides it.
+- **Bandaid:** a change that hides a fault without removing its cause. A grader lists the signs of one it comes across (see the grader brief); the list never changes a level.
 - **Pass mark:** the percentage a theme must reach for its batch to pass. The owner sets it.
 
 ## Files beside this one
@@ -106,7 +107,7 @@ What it does not cover, so the written rule still matters: changes made through 
 ## What it relies on
 
 - **Two other skills.** Step 2 follows the `grilling` skill and step 4 follows the `research` skill. Use the installed skill whenever it is installed. If one is not installed, use its copy in [backups.md](backups.md) and tell the owner what that file says to tell them. Never install, update or change another skill.
-- **Helpers.** Research, link checks, measuring tools, the practice round, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
+- **Helpers.** Research, link checks, cause-finding, measuring tools, the practice round, shortcut checks and grading are done by helpers. Without them, stop and tell the owner: a chat that grades its own work breaks rule 3.
 - **Web search and a web page reader**, for research and link checks. Without them, ask the owner for sources to read, and label every claim you could not check UNCONFIRMED.
 - **Node.js**, for `totals.js`. Without it, work the totals out by hand from the rules in step 5 and say so in the report.
 
@@ -135,7 +136,7 @@ What each step is for:
 4. **Research each theme.** One helper per theme, then a second helper checks every link.
 5. **Save the rubric, then have it graded.** Checks written from the research, measuring tools for what cannot be seen, a practice round on the wording, then the rubric is saved and graders grade every row twice; you never grade.
 6. **Report, then ask to start fixing.** The grade beside the pass mark, the fix list, the owner's spot-check, and "Start fixing?".
-7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, one fix at a time, the most basic first; keep going, without asking, until it passes.
+7. **Fix one batch until it reaches the pass mark, then the next.** One theme per batch, one fix at a time, in the order the four tests give; keep going, without asking, until it passes.
 8. **Write the run record.** Remove the run from the guard, save the record, run the research test set if the skill changed.
 
 **The full instructions for each step are in [steps.md](steps.md).** Read a step's section there just before you start that step, every time, including after a long chat has been shortened. This file tells you what must always hold; that one tells you how to do each step.

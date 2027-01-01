@@ -1,7 +1,9 @@
 {
   "name": "all-seeing-eye-guard",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "license": "MIT",
-  "author": { "name": "Leaf Johnson" },
-  "description": "Keeps the All Seeing Eye guard on in every chat, including a chat that was closed and reopened. It refuses file edits inside a project that an All Seeing Eye run has registered and the owner has not yet approved; with no run registered it does nothing."
+  "author": {
+    "name": "Leaf Johnson"
+  },
+  "description": "Keeps the All Seeing Eye guard on in every chat, including a chat that was closed and reopened; with no run registered the guard does nothing. It also gives every chat the bandaid checks: a standing rule to find out why something fails and fix the source, never the symptom; a scan after every edit; an independent review that Claude Code runs at the end of a turn with edits; and a switch only the owner can use, /all-seeing-eye-guard:bandaid."
 }

@@ -23,6 +23,7 @@ Fill these in as written. Keep the headings and their order, so two runs can be 
 17. Review brief
 18. Tool builder brief
 19. Practice brief
+20. Cause-finding brief
 
 ## 1. Understanding summary
 
@@ -95,7 +96,7 @@ Sources, in order of trust:
 3. A first-party write-up by the team that built the thing.
 Never use as the basis for a claim: content farms, forums, AI-written summaries, or a page restating someone else's work. If only a secondary page can be found, use it and label the claim UNCONFIRMED.
 
-Tools: use web search and the web page reader only. Do not download files or save copies of pages: nothing from the web should be left on the owner's computer. If a source cannot be read (blocked, behind a sign-in, or a scan with no text), do not work around it: list it under "Excluded, and why", and label any claim that rests on it UNCONFIRMED.
+Tools: use web search and the web page reader only. Do not download files or save copies of pages yourself: nothing from the web should be left in the owner's folders, where it could be taken for their own. The page reader keeps its own copy of a PDF it opens, in its own store; that is not the owner's folders, so you may read PDFs, and may print that copy's text to read it. If a source cannot be read (blocked, behind a sign-in, or a scan with no text), do not work around it: list it under "Excluded, and why", and label any claim that rests on it UNCONFIRMED.
 
 How to search: start broad, then narrow. Before you start, name one or two anchor sources you expect to find for this field; if you have not found them by the end, say so. Stop when two further searches add no new principle and no new source, or after 60 searches or page reads, whichever comes first. In the note's "Searches" section, list each search in the words you used and each page you read, in order, and say which of the two stopping rules ended your search.
 
@@ -193,12 +194,13 @@ Give these, in this order:
 1. Evidence: a short exact quote with file name and line number, or what you observed when you ran something, or a plain statement of what you looked for, where, and did not find.
 2. One sentence of reasoning that ties the evidence to the level descriptions.
 3. The level: 1, 2, 3 or 4.
+4. Bandaid signs: apart from the level, any sign of a bandaid you came across in what you read for this row, each with its file and line. The signs are: an error that is caught and ignored; a check, test or warning that is switched off or loosened; a special case written for one example, when other examples would still go wrong; words such as "workaround" or "hack", or words added to say a thing is fixed with nothing else changed; a limit or cap that stops a fault showing while the thing still cannot do what it is for. Report only what you happened to read: do not go looking for more, and do not let what you find change your level, which rests on this row alone. Write "none seen" if there are none.
 
 How much to do: read what this row needs and no more. If the row is still unsettled after about ten file reads or searches, stop looking and give the level you lean to.
 
 Judge the row on its own evidence. If you find no evidence either way, answer "not assessed". If a file or tool you need cannot be opened, say which, and answer "not assessed". If the row sits between two levels and you cannot settle it, give the level you lean to and add "between N and M".
 
-Your reply to me: the evidence, the reasoning and the level, in that order.
+Your reply to me: the evidence, the reasoning, the level and the bandaid signs, in that order.
 ```
 
 ## 6. Grade report
@@ -230,13 +232,16 @@ Rubric used: `<the rubric's file name>` (<number> rows, saved before grading).
 |---|---|---|---|---|
 <"None" if none. These were added to the project before your yes, in a folder of their own; they add and watch, and change nothing that was there.>
 
+## Bandaid signs already in the project
+<Each sign the graders listed, with its file and line. These are what the graders happened to read, not a search of the whole project. Each goes on the fix list under its theme when it lowers a row, and otherwise on the wish list. "None seen" if none.>
+
 ## Rows not assessed
 <Each, with why. "None" if none.>
 
 ## Fixes
 | # | What will be better for you | Why it comes here | Try this afterwards | Rows and level aimed at | Gain | Effort | Risk | How sure |
 |---|---|---|---|---|---|---|---|---|
-<Grouped by theme: a theme other themes rest on first, then the theme serving the owner's highest-ranked goal. Inside a theme the most basic fix first (a fundamental row below its level / needed by another fix / one cause behind several rows / other parts are built on it), then the owner's goals, then gain for the effort. A line labels "small gains below here".>
+<Grouped by theme: a theme other themes rest on first, then the theme serving the owner's highest-ranked goal. Inside a theme, fixes in the order the four tests in step 7 give (a fundamental row below its level / needed by another fix / one cause behind several rows / other parts are built on it), then the owner's goals, then gain for the effort. A line labels "small gains below here".>
 Left off the list: <fixes that would only raise the grade, or "none">.
 
 ## Check three rows yourself
@@ -279,6 +284,8 @@ Rubric used: `<the rubric's file name>`.
 |---|---|---|---|---|---|---|
 <Verdict: keep / change / drop.>
 
+**New bandaid signs:** <"None", or each sign that no earlier grading listed, with its file and line, and what was done: the fix went back to the shortcut check, or the sign is in something this attempt did not change and is listed in Limits.>
+
 **Rows that got worse:** <"None", or each row with the fix that caused it and how it was corrected or undone. The owner is never asked to accept a drop.>
 
 **How blind the re-grade was:** <what the graders could and could not learn about the fixes.>
@@ -311,7 +318,7 @@ Undo: <where the copies of the files to be changed are kept>.
 
 ## Batch <n>: <theme>. The owner's yes, <date>: "<their words>"
 
-Fixes in order, the most basic first:
+Fixes in the order the four tests in step 7 give:
 | # | Fix | Why it comes here (which test: a fundamental row below its level / needed by another fix / one cause behind several rows / other parts are built on it / the goal it serves) |
 |---|---|---|
 
@@ -322,7 +329,7 @@ Fixes in order, the most basic first:
 
 After a miss, before the next attempt:
 - Why it missed: <from the new graders' evidence>.
-- The next attempt is: <deeper: the more basic cause / a different approach: what is done differently>.
+- The next attempt is: <deeper: the underlying cause / a different approach: what is done differently>.
 - Review after the third miss: <"Not yet due", or the helper's four answers>.
 
 ## Waiting
@@ -406,8 +413,11 @@ Rubric used: `<the rubric's file name>`.
 | 1.2 | 3 and 4 | 3.5 | one level apart: averaged |
 | 1.3 | 2, 4, then 3 | 3 | two apart: third grader, middle level |
 
+## Bandaid signs seen
+<Each sign a grader listed, with its file and line and the row it was seen under. "None seen" if none. Signs are never counted in a level.>
+
 ## What each grader returned
-<For each grader: the row, then the evidence, the reasoning and the level, as the grader gave them.>
+<For each grader: the row, then the evidence, the reasoning, the level and the bandaid signs, as the grader gave them.>
 ```
 
 After a re-grade, a row settled as "within wobble", "level only" or "no clear change" is written in the levels block of the new file at its earlier level, because that is the level it keeps. A row that an attempt did not re-grade has its line copied from the file before, so every file holds every row and the script can work out the theme from it.
@@ -547,7 +557,7 @@ Tools: read and search the project's files, and run the project or the connected
 Do not open: <the run's folder; any file whose name starts with "Grade" or "Fix plan">. What you need from them is copied above, and the rest would tell you what someone else hopes for.
 
 Answer four things, each with what you looked at:
-1. Is the written cause wrong, or is there a more basic cause behind it? If so, say what you think the cause is.
+1. Is the written cause wrong, or is there an underlying cause behind it? If so, say what you think the cause is.
 2. Does any attempt show a sign of a shortcut: words added only to read as fixed, a special case for the one example tried, a check or warning switched off or loosened, an error caught and ignored, a limit added so the fault cannot show?
 3. Can this row reach the level aimed at without changing one of the owner's goals? If not, say which goal stands in the way.
 4. Does the row's check, and any measuring tool it names, still show the quality the row is about? Say so if the project could be better in the way the owner wanted and the check would not show it, or if a tool gives a different reading on the same unchanged project.
@@ -579,7 +589,7 @@ Rules:
 - You are not told what level the project should get, and should not look for it. The tool has to work as well on a poor project as on a good one.
 
 Tools: read and search the project's files, write in the place named above, and run the project or the connected tool. Use the web only to read the source linked above.
-Do not open: <the run's folder; the rubric; any file whose name starts with "Grade" or "Fix plan">.
+Do not open: <the run's folder; the rubric; any file whose name starts with "Grade" or "Fix plan">. They would tell you what level the project is hoped to get, and a tool built towards that reads well and shows nothing.
 
 How much to do: stop when the tool has run twice with the same reading, or after about thirty reads, edits or runs. If it is not working by then, say what is in the way. If a file or tool you need cannot be opened, say which, and stop.
 
@@ -612,4 +622,33 @@ Your reply to me, for each row, in this order:
 2. Whether it can be carried out. If not, what is missing or unclear.
 3. Any two levels you could not tell apart, and why.
 4. Any word in the row that could be read two ways.
+```
+
+## 20. Cause-finding brief
+
+One per fault whose cause is not plain from the evidence (step 7, item 2), for a fresh helper. Give the helper this and nothing else.
+
+```markdown
+Part of a project does not work as it should, and nobody yet knows why. Find the cause. Change nothing on disk except in the scratch folder named below.
+
+What was seen: <the grader's evidence for the row, or the fault as it appeared>.
+Where the project is: <folder, and any connected tool and how to open it>.
+Where you may write: <a scratch folder outside the project, for copies and experiments; never the project itself>.
+Tools: read and search the project's files, run the project or the connected tool on copies in the scratch folder, and read on the web the official documentation, source code or original papers that own the behaviour. Do not base a claim on blog posts, forums or AI-written pages.
+Do not open: <the run's folder; the rubric; any file whose name starts with "Grade" or "Fix plan">. They would tell you what result someone hopes for, and a cause found to fit it is not a cause.
+
+Goal: say why it happens.
+1. Reproduce it on a copy.
+2. Read the code, and the documentation that owns the behaviour.
+3. If that does not explain it, look in primary sources.
+An experiment to find the cause is fine. Do not offer a change as the answer unless you can say why it would work.
+
+How much to do: stop when you can state a cause and show that it explains what was seen (on a copy, take the cause away and the fault goes, put it back and the fault returns), or after about thirty reads, searches or runs. If a file or tool you need cannot be opened, say which. If you cannot find the cause, say so and say what you ruled out; do not guess.
+
+Your reply to me, in this order:
+1. The cause, in one or two plain sentences.
+2. How you know: what you ran and what you saw, and the sources, each with its link and a short quote.
+3. What else could be behind it, and how you ruled that out.
+4. Whether the cause has an underlying cause behind it, and what that would be.
+5. Anything you could not confirm.
 ```

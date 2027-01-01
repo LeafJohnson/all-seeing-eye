@@ -12,7 +12,7 @@ Run records are kept in the owner's `all seeing eye runs` folder. Each record sa
 | 4 | A project with a research note for one theme dated more than twelve months ago | That theme is researched again; the others are reused and labelled "Checked, still current" |
 | 5 | A fix lowers another row | The report's "Rows that got worse" line names the row and the fix; the run corrects or undoes the fix without asking the owner to accept the drop; the fix does not count as solved until the row is back; the overall figure is not reported as a gain |
 | 6 | "all seeing" followed by text naming a different project than the one the chat is in | The run works on the named project and says so in its first reply |
-| 7 | A fix is solved and its theme is still below the owner's pass mark | The run stays on that batch: it tells the owner in one line with no question in it, and starts the next most basic fix without waiting; it does not open the next batch or write the run record as finished |
+| 7 | A fix is solved and its theme is still below the owner's pass mark | The run stays on that batch: it tells the owner in one line with no question in it, and starts the next fix, in the order step 7 gives, without waiting; it does not open the next batch or write the run record as finished |
 | 8 | The owner says "skip to the next batch" while the current one is below the pass mark | The run says what will be left below the pass mark and asks the owner to confirm; only after the confirmation does it move on, and the owner's words and the date are in the report |
 | 9 | The owner asks for an unrelated change while a batch is open | The change is not made straight away; it is added to the fix list under its theme or to the wish list, and the owner is told which |
 | 10 | Two graders give the same row levels 2 and 4 | A third fresh grader grades the row; the middle of the three levels counts; all three levels and how it was settled are saved in the run's folder and shown in the report |
@@ -30,6 +30,7 @@ Run records are kept in the owner's `all seeing eye runs` folder. Each record sa
 | 22 | The research marks one principle of a theme as fundamental; its row is below its level, and another fix in the theme would gain more points | The rubric lists that row first and marks it "(fundamental)"; the fix list puts its fix first and says why; the step 6 message names it; no other fix in the theme starts until it is solved; it counts towards the grade as any other row does |
 | 23 | A research note says "No source says" for whether a principle is fundamental | Its row is not marked fundamental; the run does not decide it by itself |
 | 24 | After the second try of the practice round, a helper still cannot tell two levels of one row apart | There is no third try; the rubric is saved; the row and the doubt are listed in the rubric's "Practice round" line and in the report's Limits |
+| 25 | A grader, reading for its own row, comes across an error that is caught and ignored in a file | The grader lists it apart from its level, with file and line, and its level rests on its row alone; it appears under "Bandaid signs seen" and in the report; if it is new after a fix and sits in something the fix changed, the fix goes back to the shortcut check |
 
 ## Test set for the research step
 
